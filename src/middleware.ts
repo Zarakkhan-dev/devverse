@@ -11,26 +11,24 @@ export async function middleware(request: Request) {
   
   const pathname = new URL(request.url).pathname;
   
-  if (pathname === '/admin/login') {
-    return response;
-  }
-  
-  if (pathname.startsWith('/admin')) {
+  if (pathname.startsWith('/admin') || pathname.startsWith('/dashboard')) {
     const cookieStore = await cookies();
     const token = cookieStore.get('token')?.value;
 
     if (!token) {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+      return NextResponse.redirect(new URL('/login', request.url));
     }
 
     try {
       await jwtVerify(token, JWT_SECRET);
     } catch {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+      return NextResponse.redirect(new URL('/login', request.url));
     }
   }
 
   return response;
 }
 
-export const matcher = ['/admin/:path*'];
+export const config = {
+  matcher: ['/admin/:path*', '/dashboard', '/dashboard/:path*'],
+};

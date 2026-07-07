@@ -19,6 +19,7 @@ export interface ISiteInfo extends Document {
   address: string;
   emails: string[];
   phones: string[];
+  siteUrl: string;
   workingHours: IWorkingHours[];
   socialLinks: ISocialLink[];
   updatedAt: Date;
@@ -60,6 +61,10 @@ const SiteInfoSchema: Schema = new Schema({
   phones: {
     type: [String],
     default: ['+1 (555) 123-4567'],
+  },
+  siteUrl: {
+    type: String,
+    default: 'https://devverseit.com',
   },
   workingHours: {
     type: [WorkingHoursSchema],

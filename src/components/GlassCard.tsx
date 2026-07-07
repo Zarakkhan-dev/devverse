@@ -11,11 +11,7 @@ interface GlassCardProps {
 export function GlassCard({ children, className = '', hover = true }: GlassCardProps) {
   return (
     <div
-      className={`
-        backdrop-blur-md bg-white/10 border border-white/20 rounded-xl
-        ${hover ? 'hover:bg-white/20 hover:border-white/30 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20' : ''}
-        ${className}
-      `}
+      className={`glass-card rounded-2xl ${hover ? 'hover:shadow-lg hover:shadow-[var(--accent-glow)] hover:border-[var(--accent)] transition-all duration-300' : ''} ${className}`}
     >
       {children}
     </div>

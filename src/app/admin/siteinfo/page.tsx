@@ -23,6 +23,7 @@ interface SiteInfo {
   tagline: string;
   description: string;
   address: string;
+  siteUrl: string;
   emails: string[];
   phones: string[];
   workingHours: WorkingHours[];
@@ -48,6 +49,7 @@ export default function SiteInfoAdminPage() {
     tagline: '',
     description: '',
     address: '',
+    siteUrl: 'https://devverseit.com',
     emails: [''],
     phones: [''],
     workingHours: defaultWorkingHours,
@@ -79,6 +81,7 @@ export default function SiteInfoAdminPage() {
           tagline: info.tagline || '',
           description: info.description || '',
           address: info.address || '',
+          siteUrl: info.siteUrl || 'https://devverseit.com',
           emails: info.emails?.length ? info.emails : [''],
           phones: info.phones?.length ? info.phones : [''],
           workingHours: info.workingHours?.length ? info.workingHours : defaultWorkingHours,
@@ -219,6 +222,16 @@ export default function SiteInfoAdminPage() {
                 onChange={(e) => setSiteInfo({ ...siteInfo, description: e.target.value })}
                 className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-colors resize-none"
                 placeholder="Your company description..."
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Website URL</label>
+              <input
+                type="url"
+                value={siteInfo.siteUrl || ''}
+                onChange={(e) => setSiteInfo({ ...siteInfo, siteUrl: e.target.value })}
+                className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-colors"
+                placeholder="https://devverseit.com"
               />
             </div>
           </div>

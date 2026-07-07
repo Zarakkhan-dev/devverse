@@ -5,237 +5,118 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { ArrowLeft, ExternalLink, Github, Calendar, Code2, CheckCircle, Loader2, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Calendar, Code2, CheckCircle, Loader2, ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Project } from '@/types';
+import { ParallaxSection, FloatingOrb, FloatingShape } from '@/components/ParallaxSection';
+
+const catGradients: Record<string, string> = {
+  'MERN': 'from-emerald-500 to-teal-600', 'Next.js': 'from-sky-600 to-blue-700',
+  'React Native': 'from-purple-600 to-pink-600', 'Python': 'from-amber-500 to-orange-600',
+  'AI': 'from-cyan-500 to-blue-600', 'Mobile': 'from-rose-500 to-pink-600'
+};
 
 export default function PortfolioDetail() {
-  const params = useParams();
-  const router = useRouter();
+  const params = useParams(); const router = useRouter();
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
-  const projectId = params.id as string;
-
   useEffect(() => {
-    fetchProject(projectId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId]);
+    fetch('/api/projects').then(async r => { if (r.ok) { const d = await r.json(); const found = d.projects?.find((p: Project) => p._id === params.id); if (found) setProject(found); else router.push('/portfolio'); } else { router.push('/portfolio'); } }).catch(() => router.push('/portfolio')).finally(() => setLoading(false));
+  }, [params.id]);
 
-  const fetchProject = async (id: string) => {
-    try {
-      const res = await fetch('/api/projects');
-      if (res.ok) {
-        const data = await res.json();
-        const found = data.projects?.find((p: Project) => p._id === id);
-        if (found) {
-          setProject(found);
-        } else {
-          router.push('/portfolio');
-        }
-      } else {
-        router.push('/portfolio');
-      }
-    } catch (err) {
-      console.error('Failed to fetch project:', err);
-      router.push('/portfolio');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (loading) {
-    return (
-      <>
-        <Navbar />
-        <main className="flex-1 pt-20 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-purple-400 animate-spin" />
-        </main>
-        <Footer />
-      </>
-    );
-  }
-
-  if (!project) {
-    return (
-      <>
-        <Navbar />
-        <main className="flex-1 pt-20 flex items-center justify-center">
-          <p className="text-gray-400">Project not found</p>
-        </main>
-        <Footer />
-      </>
-    );
-  }
-
-  const categoryEmoji: Record<string, string> = {
-    'MERN': '💻',
-    'Django': '🐍',
-    'AI': '🤖',
-    'Mobile': '📱'
-  };
+  if (loading) return (<><Navbar /><main className="flex-1 pt-20 flex items-center justify-center min-h-screen bg-[var(--bg-primary)]"><Loader2 className="w-8 h-8 text-[var(--accent)] animate-spin" /></main><Footer /></>);
+  if (!project) return (<><Navbar /><main className="flex-1 pt-20 flex items-center justify-center min-h-screen bg-[var(--bg-primary)]"><p className="text-[var(--text-secondary)]">Project not found</p></main><Footer /></>);
 
   return (
     <>
       <Navbar />
-      
-      <main className="flex-1 pt-20">
-        <section className="py-12 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-pink-900/20" />
-          
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Link
-                href="/portfolio"
-                className="inline-flex items-center gap-2 text-gray-400 hover:text-white mb-8 transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back to Portfolio
-              </Link>
-            </motion.div>
+      <main className="flex-1 pt-16">
+        <section className="relative min-h-[60vh] flex items-center overflow-hidden bg-[var(--bg-primary)]">
+          <FloatingOrb className="top-[15%] right-[20%] w-80 h-80 bg-[var(--accent)]/8" delay={0} />
+          <FloatingOrb className="bottom-[20%] left-[15%] w-96 h-96 bg-blue-500/8" delay={3} />
+          <FloatingShape className="top-[40%] left-[25%] w-12 h-12 border border-[var(--accent)]/20 rounded-full" delay={1} />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-primary)]/40 to-[var(--bg-primary)]" />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <Link href="/portfolio" className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--accent)] mb-8 transition-colors"><ArrowLeft className="w-4 h-4" /> Back to Portfolio</Link>
+            <div className="text-center">
+              <span className="badge-accent mb-4 inline-flex">{project.category}</span>
+              <h1 className="text-4xl md:text-6xl font-bold text-[var(--text-primary)] mb-4">{project.title}</h1>
+            </div>
+          </div>
+        </section>
 
-            <div className="space-y-8">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-center"
-              >
-                <span className="inline-block px-4 py-2 rounded-full bg-purple-500/20 text-purple-400 text-sm font-medium mb-4">
-                  {categoryEmoji[project.category] || '💻'} {project.category}
-                </span>
-                <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-                  {project.title}
-                </h1>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="relative rounded-3xl overflow-hidden"
-              >
-                <div className="aspect-video bg-gradient-to-br from-purple-900/50 via-pink-900/50 to-purple-900/50 rounded-3xl flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-purple-500/20 via-pink-500/20 to-transparent animate-pulse" />
+        <ParallaxSection speed={0.12} offset={50}>
+          <section className="py-24 relative">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+                className="relative rounded-3xl overflow-hidden mb-12">
+                <div className={`aspect-video bg-gradient-to-br ${catGradients[project.category] || 'from-sky-600 to-blue-700'} rounded-3xl flex items-center justify-center relative overflow-hidden`}>
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_0%,transparent_70%)]" />
                   <div className="relative z-10 text-center">
-                    <motion.span 
-                      className="text-9xl opacity-50 inline-block"
-                      animate={{ scale: [1, 1.05, 1] }}
-                      transition={{ duration: 3, repeat: Infinity }}
-                    >
-                      {categoryEmoji[project.category] || '💻'}
-                    </motion.span>
-                    <p className="text-gray-400 mt-4">{project.title}</p>
+                    <span className="text-8xl font-black text-white/5 inline-block">{project.title.split(' ').map(w => w[0]).join('')}</span>
+                    <p className="text-white/40 mt-4 text-lg">{project.title}</p>
                   </div>
                 </div>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="grid md:grid-cols-3 gap-6"
-              >
-                <div className="p-6 rounded-2xl glass text-center hover-glow">
-                  <Calendar className="w-8 h-8 text-purple-400 mx-auto mb-3" />
-                  <p className="text-gray-400 text-sm">Completed</p>
-                  <p className="text-white font-semibold">{new Date(project.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+                className="grid md:grid-cols-3 gap-5 mb-12">
+                <div className="glass-card rounded-2xl p-6 text-center">
+                  <Calendar className="w-6 h-6 text-[var(--accent)] mx-auto mb-3" />
+                  <p className="text-[var(--text-muted)] text-sm mb-1">Completed</p>
+                  <p className="text-[var(--text-primary)] font-semibold">{new Date(project.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
                 </div>
-                <div className="p-6 rounded-2xl glass text-center hover-glow">
-                  <Code2 className="w-8 h-8 text-pink-400 mx-auto mb-3" />
-                  <p className="text-gray-400 text-sm">Category</p>
-                  <p className="text-white font-semibold">{project.category}</p>
+                <div className="glass-card rounded-2xl p-6 text-center">
+                  <Code2 className="w-6 h-6 text-[var(--accent)] mx-auto mb-3" />
+                  <p className="text-[var(--text-muted)] text-sm mb-1">Category</p>
+                  <p className="text-[var(--text-primary)] font-semibold">{project.category}</p>
                 </div>
-                <div className="p-6 rounded-2xl glass text-center hover-glow">
-                  <CheckCircle className="w-8 h-8 text-purple-400 mx-auto mb-3" />
-                  <p className="text-gray-400 text-sm">Technologies</p>
-                  <p className="text-white font-semibold">{project.techStack.length} Stack</p>
+                <div className="glass-card rounded-2xl p-6 text-center">
+                  <CheckCircle className="w-6 h-6 text-[var(--accent)] mx-auto mb-3" />
+                  <p className="text-[var(--text-muted)] text-sm mb-1">Technologies</p>
+                  <p className="text-[var(--text-primary)] font-semibold">{project.techStack.length} Stack</p>
                 </div>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="p-8 rounded-3xl glass"
-              >
-                <h2 className="text-2xl font-bold text-white mb-4">Project Overview</h2>
-                <p className="text-gray-300 leading-relaxed text-lg">
-                  {project.description}
-                </p>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+                className="glass-card rounded-3xl p-8 md:p-10 mb-8">
+                <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4">Project Overview</h2>
+                <p className="text-[var(--text-secondary)] leading-relaxed text-lg">{project.description}</p>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="p-8 rounded-3xl glass"
-              >
-                <h2 className="text-2xl font-bold text-white mb-6">Tech Stack</h2>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+                className="glass-card rounded-3xl p-8 md:p-10 mb-12">
+                <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-6">Tech Stack</h2>
                 <div className="flex flex-wrap gap-3">
                   {project.techStack.map((tech, idx) => (
-                    <motion.span
-                      key={tech}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.4 + idx * 0.1 }}
-                      className="px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 text-white font-medium"
-                    >
-                      {tech}
-                    </motion.span>
+                    <motion.span key={tech} initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
+                      transition={{ delay: idx * 0.05 }} whileHover={{ scale: 1.05, y: -2 }}
+                      className="tech-badge">{tech}</motion.span>
                   ))}
                 </div>
               </motion.div>
 
               {project.liveLink && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
-                  className="flex flex-wrap gap-4 justify-center"
-                >
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105"
-                  >
-                    <ExternalLink className="w-5 h-5" />
-                    View Live Project
-                  </a>
-                  <a
-                    href="#"
-                    className="inline-flex items-center gap-2 px-8 py-4 glass rounded-full font-semibold text-white hover:bg-white/10 transition-all duration-300"
-                  >
-                    <Github className="w-5 h-5" />
-                    View Source Code
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+                  className="flex flex-wrap gap-4 justify-center mb-12">
+                  <a href={project.liveLink} target="_blank" rel="noopener noreferrer"
+                    className="btn-primary inline-flex items-center gap-2 px-8 py-4 text-base">
+                    <ExternalLink className="w-5 h-5" /> View Live Project
                   </a>
                 </motion.div>
               )}
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-                className="mt-12 text-center"
-              >
-                <h3 className="text-xl font-bold text-white mb-6">Interested in Similar Project?</h3>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105"
-                >
-                  Let&apos;s Discuss Your Project
-                  <ArrowRight className="w-5 h-5" />
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+                className="text-center">
+                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-6">Interested in a Similar Project?</h3>
+                <Link href="/contact" className="btn-primary inline-flex items-center gap-2 px-8 py-4 text-base">
+                  Lets Discuss Your Project <ArrowRight className="w-5 h-5" />
                 </Link>
               </motion.div>
             </div>
-          </div>
-        </section>
+          </section>
+        </ParallaxSection>
       </main>
-
       <Footer />
     </>
   );

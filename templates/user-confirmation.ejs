@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background: #f4f4f8; }
+    .container { max-width: 600px; margin: 40px auto; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
+    .header { background: linear-gradient(135deg, #0EA5E9, #38BDF8); color: white; padding: 40px; text-align: center; }
+    .header .icon { font-size: 48px; margin-bottom: 12px; display: block; }
+    .header h2 { margin: 0; font-size: 24px; }
+    .header p { margin: 8px 0 0; opacity: 0.9; font-size: 15px; }
+    .content { background: white; padding: 40px; }
+    .content p { font-size: 15px; color: #334155; margin: 0 0 16px; }
+    .button { display: inline-block; background: linear-gradient(135deg, #0EA5E9, #38BDF8); color: white; padding: 14px 36px; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 14px; margin: 8px 0 16px; }
+    .button:hover { background: linear-gradient(135deg, #0284C7, #0EA5E9); }
+    .divider { height: 1px; background: #e2e8f0; margin: 24px 0; }
+    .details { background: #f8fafc; border-radius: 12px; padding: 20px; margin: 16px 0; }
+    .details strong { color: #0B1120; }
+    .footer { text-align: center; padding: 24px 40px; background: #f8fafc; }
+    .footer p { color: #94a3b8; font-size: 12px; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="icon">&#10003;</span>
+      <h2>Thank You, <%- name %>!</h2>
+      <p>Your message has been received</p>
+    </div>
+    <div class="content">
+      <p>We appreciate you reaching out to <strong>Devverse IT Solution</strong>.</p>
+      <p>Our team has received your inquiry and will review it shortly. We typically respond within <strong>24-48 hours</strong>.</p>
+
+      <div class="details">
+        <p style="margin:0 0 8px;"><strong>What happens next?</strong></p>
+        <p style="margin:0 0 4px; font-size:14px; color:#475569;">1. Our team reviews your message</p>
+        <p style="margin:0 0 4px; font-size:14px; color:#475569;">2. We evaluate your requirements</p>
+        <p style="margin:0; font-size:14px; color:#475569;">3. A team member reaches out to you</p>
+      </div>
+
+      <p>If your matter is urgent, please reply to this email or contact us directly through our website.</p>
+
+      <div style="text-align:center;">
+        <a href="https://devverseit.com" class="button">Visit Our Website</a>
+      </div>
+
+      <div class="divider"></div>
+
+      <p style="font-size:13px; color:#64748b; text-align:center;">
+        This is an automated confirmation. Please do not reply directly to this email.
+      </p>
+    </div>
+    <div class="footer">
+      <p><strong>Devverse IT Solution</strong></p>
+      <p>Building Innovative Digital Solutions</p>
+      <p>&copy; 2026 Devverse IT Solution. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

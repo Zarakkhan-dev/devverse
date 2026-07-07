@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background: #f4f4f8; }
+    .container { max-width: 600px; margin: 40px auto; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
+    .header { background: linear-gradient(135deg, #0EA5E9, #38BDF8); color: white; padding: 32px 40px; }
+    .header h2 { margin: 0; font-size: 22px; }
+    .header p { margin: 6px 0 0; opacity: 0.9; font-size: 14px; }
+    .content { background: white; padding: 32px 40px; }
+    .label { font-size: 12px; font-weight: 700; color: #0EA5E9; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .value { margin-bottom: 20px; font-size: 15px; color: #1a1a2e; }
+    .message-box { background: #f8fafc; padding: 16px 20px; border-radius: 10px; border-left: 4px solid #0EA5E9; margin-bottom: 20px; font-size: 14px; color: #334155; line-height: 1.7; }
+    .footer-text { color: #94a3b8; font-size: 12px; margin-top: 24px; text-align: center; }
+    .badge { display: inline-block; background: #0EA5E9; color: white; font-size: 11px; padding: 2px 10px; border-radius: 20px; font-weight: 600; letter-spacing: 0.3px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">New Inquiry</span>
+      <h2>Contact Form Submission</h2>
+      <p>Devverse IT Solution</p>
+    </div>
+    <div class="content">
+      <div class="label">Name</div>
+      <div class="value"><%= name %></div>
+
+      <div class="label">Email</div>
+      <div class="value"><a href="mailto:<%= email %>" style="color:#0EA5E9;"><%= email %></a></div>
+
+      <div class="label">Message</div>
+      <div class="message-box"><%- message.replace(/\n/g, '<br>') %></div>
+
+      <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+        <table style="width:100%; font-size:13px; color:#64748b;">
+          <tr>
+            <td style="padding:4px 0;">Received</td>
+            <td style="text-align:right; font-weight:600; color:#1a1a2e;"><%= receivedAt %></td>
+          </tr>
+          <tr>
+            <td style="padding:4px 0;">Source</td>
+            <td style="text-align:right; font-weight:600; color:#1a1a2e;">Contact Form</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="footer-text">
+        <p>This email was sent from the contact form on devverseit.com</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

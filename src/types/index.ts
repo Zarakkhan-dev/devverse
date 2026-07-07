@@ -73,3 +73,32 @@ export interface DashboardStats {
   totalJobs: number;
   totalApplications: number;
 }
+
+export interface Skill {
+  _id: string;
+  category: string;
+  name: string;
+  order: number;
+  createdAt: string;
+}
+
+export interface Perk {
+  _id: string;
+  title: string;
+  description: string;
+  icon: string;
+  isActive: boolean;
+  order: number;
+  createdAt: string;
+}
+
+export interface EmailTemplate {
+  _id: string;
+  name: string;
+  subject: string;
+  content: string;
+  type: 'admin-notification' | 'user-confirmation';
+  isActive: boolean;
+  updatedAt: string;
+  createdAt: string;
+}

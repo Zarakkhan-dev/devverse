@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Plus, Edit2, Trash2, X, Loader2 } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Loader2, Globe, Smartphone, Bot, Cloud, Database, Shield, Code, Server, GitBranch, Layers, Terminal, Cpu, type LucideIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useToast } from '@/components/Toast';
 
@@ -15,9 +15,11 @@ interface Service {
   order: number;
 }
 
-const iconOptions = [
-  'Globe', 'Smartphone', 'Bot', 'Cloud', 'Database', 'Shield', 
-  'Code', 'Server', 'GitBranch', 'Layers', 'Terminal', 'Cpu'
+const iconOptions: { name: string; icon: LucideIcon }[] = [
+  { name: 'Globe', icon: Globe }, { name: 'Smartphone', icon: Smartphone }, { name: 'Bot', icon: Bot },
+  { name: 'Cloud', icon: Cloud }, { name: 'Database', icon: Database }, { name: 'Shield', icon: Shield },
+  { name: 'Code', icon: Code }, { name: 'Server', icon: Server }, { name: 'GitBranch', icon: GitBranch },
+  { name: 'Layers', icon: Layers }, { name: 'Terminal', icon: Terminal }, { name: 'Cpu', icon: Cpu },
 ];
 
 const availableFeatures = [
@@ -43,62 +45,40 @@ export default function ServicesAdminPage() {
   });
   const [saving, setSaving] = useState(false);
   const [showFeaturePicker, setShowFeaturePicker] = useState(false);
+  const [showIconPicker, setShowIconPicker] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<{ open: boolean; id: string | null }>({ open: false, id: null });
   const { showToast } = useToast();
 
-  useEffect(() => {
-    fetchServices();
-  }, []);
+  useEffect(() => { fetchServices(); }, []);
 
   const fetchServices = async () => {
     try {
       const res = await fetch('/api/services');
-      if (res.ok) {
-        const data = await res.json();
-        setServices(data.services || []);
-      }
-    } catch (error) {
-      console.error('Failed to fetch services:', error);
-    } finally {
-      setLoading(false);
-    }
+      if (res.ok) { const data = await res.json(); setServices(data.services || []); }
+    } catch (e) { console.error(e); } finally { setLoading(false); }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-
     try {
       const url = editingService ? `/api/services?id=${editingService._id}` : '/api/services';
       const method = editingService ? 'PUT' : 'POST';
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      if (!res.ok) throw new Error('Failed to save service');
-
+      const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
+      if (!res.ok) throw new Error('Failed to save');
       await fetchServices();
       closeModal();
-      showToast('success', editingService ? 'Service updated successfully!' : 'Service added successfully!');
-    } catch (error) {
-      showToast('error', 'Failed to save service. Please try again.');
-    } finally {
-      setSaving(false);
-    }
+      showToast('success', editingService ? 'Service updated!' : 'Service added!');
+    } catch { showToast('error', 'Failed to save service.'); } finally { setSaving(false); }
   };
 
   const handleDelete = async (id: string) => {
     try {
       const res = await fetch(`/api/services?id=${id}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error('Failed to delete service');
+      if (!res.ok) throw new Error('Failed to delete');
       await fetchServices();
-      showToast('success', 'Service deleted successfully!');
-    } catch (error) {
-      showToast('error', 'Failed to delete service. Please try again.');
-    }
+      showToast('success', 'Service deleted!');
+    } catch { showToast('error', 'Failed to delete service.'); }
   };
 
   const toggleFeature = (feature: string) => {
@@ -112,12 +92,8 @@ export default function ServicesAdminPage() {
   const openEditModal = (service: Service) => {
     setEditingService(service);
     setFormData({
-      title: service.title,
-      description: service.description,
-      icon: service.icon,
-      features: service.features || [],
-      isActive: service.isActive,
-      order: service.order,
+      title: service.title, description: service.description, icon: service.icon,
+      features: service.features || [], isActive: service.isActive, order: service.order,
     });
     setIsModalOpen(true);
   };
@@ -125,29 +101,23 @@ export default function ServicesAdminPage() {
   const closeModal = () => {
     setIsModalOpen(false);
     setEditingService(null);
-    setFormData({
-      title: '',
-      description: '',
-      icon: 'Code',
-      features: [],
-      isActive: true,
-      order: 0,
-    });
+    setFormData({ title: '', description: '', icon: 'Code', features: [], isActive: true, order: 0 });
     setShowFeaturePicker(false);
+    setShowIconPicker(false);
   };
 
-  const getIconComponent = (iconName: string) => {
-    const icons: Record<string, string> = {
-      Globe: '🌐', Smartphone: '📱', Bot: '🤖', Cloud: '☁️', Database: '💾', Shield: '🛡️',
-      Code: '💻', Server: '🖥️', GitBranch: '🌿', Layers: '📚', Terminal: '⌨️', Cpu: '🔲'
-    };
-    return icons[iconName] || '💻';
+  const getIconComponent = (iconName: string, size = 'w-5 h-5') => {
+    const icon = iconOptions.find(i => i.name === iconName);
+    const Icon = icon?.icon || Code;
+    return <Icon className={size} />;
   };
+
+  const activeIcon = iconOptions.find(i => i.name === formData.icon);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-8 h-8 text-purple-400 animate-spin" />
+        <Loader2 className="w-8 h-8 text-[var(--accent)] animate-spin" />
       </div>
     );
   }
@@ -156,12 +126,12 @@ export default function ServicesAdminPage() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Services</h1>
-          <p className="text-gray-400">Manage your services offerings</p>
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">Services</h1>
+          <p className="text-sm text-[var(--text-muted)] mt-1">Manage your services offerings</p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105"
+          className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] text-white font-semibold hover:bg-[var(--accent-hover)] transition-all hover:scale-105"
         >
           <Plus className="w-5 h-5" />
           Add Service
@@ -169,12 +139,10 @@ export default function ServicesAdminPage() {
       </div>
 
       {services.length === 0 ? (
-        <div className="text-center py-16 glass rounded-2xl">
-          <p className="text-gray-400 text-lg mb-4">No services yet. Add your first service!</p>
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300"
-          >
+        <div className="text-center py-16 rounded-2xl border border-[var(--border)] p-12">
+          <p className="text-[var(--text-muted)] text-lg mb-4">No services yet. Add your first service!</p>
+          <button onClick={() => setIsModalOpen(true)}
+            className="px-6 py-3 rounded-xl bg-[var(--accent)] text-white font-semibold hover:bg-[var(--accent-hover)] transition-all">
             Add First Service
           </button>
         </div>
@@ -186,42 +154,38 @@ export default function ServicesAdminPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="p-6 rounded-2xl glass hover-glow"
+              className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] hover:border-[var(--accent)]/50 transition-all"
             >
               <div className="flex items-start justify-between mb-4">
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center text-2xl">
-                  {getIconComponent(service.icon)}
+                <div className="w-14 h-14 rounded-xl bg-[var(--accent-muted)] flex items-center justify-center text-[var(--accent)]">
+                  {getIconComponent(service.icon, 'w-7 h-7')}
                 </div>
                 <div className="flex items-center gap-2">
                   {!service.isActive && (
-                    <span className="px-2 py-1 rounded-full bg-gray-500/20 text-gray-400 text-xs">Inactive</span>
+                    <span className="px-2 py-1 rounded-lg bg-red-500/10 text-red-400 text-xs">Inactive</span>
                   )}
-                  <button
-                    onClick={() => openEditModal(service)}
-                    className="p-2 rounded-lg bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
-                  >
+                  <button onClick={() => openEditModal(service)}
+                    className="p-2 rounded-lg bg-[var(--bg-glass)] text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-muted)] transition-all">
                     <Edit2 className="w-4 h-4" />
                   </button>
-                  <button
-                    onClick={() => setDeleteConfirm({ open: true, id: service._id })}
-                    className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors"
-                  >
+                  <button onClick={() => setDeleteConfirm({ open: true, id: service._id })}
+                    className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
-              <p className="text-gray-400 text-sm mb-4 line-clamp-2">{service.description}</p>
+              <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">{service.title}</h3>
+              <p className="text-sm text-[var(--text-muted)] mb-4 line-clamp-2">{service.description}</p>
 
               <div className="flex flex-wrap gap-1">
                 {service.features.slice(0, 4).map((feature) => (
-                  <span key={feature} className="px-2 py-1 rounded bg-purple-500/10 text-purple-400 text-xs">
+                  <span key={feature} className="px-2 py-1 rounded-lg bg-[var(--accent-muted)] text-[var(--accent)] text-xs">
                     {feature}
                   </span>
                 ))}
                 {service.features.length > 4 && (
-                  <span className="px-2 py-1 rounded bg-white/5 text-gray-400 text-xs">
+                  <span className="px-2 py-1 rounded-lg bg-[var(--bg-glass)] text-[var(--text-muted)] text-xs">
                     +{service.features.length - 4}
                   </span>
                 )}
@@ -236,88 +200,80 @@ export default function ServicesAdminPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl glass p-8"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border)] p-8"
           >
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">
                 {editingService ? 'Edit Service' : 'Add New Service'}
               </h2>
-              <button onClick={closeModal} className="p-2 rounded-lg hover:bg-white/10 transition-colors">
-                <X className="w-6 h-6 text-gray-400" />
+              <button onClick={closeModal} className="p-2 rounded-lg hover:bg-[var(--bg-glass)] transition-all">
+                <X className="w-5 h-5 text-[var(--text-muted)]" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Service Title</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title}
+                <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Service Title</label>
+                <input type="text" required value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-colors"
-                  placeholder="Web Development"
-                />
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all"
+                  placeholder="Web Development" />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Description</label>
-                <textarea
-                  required
-                  rows={3}
-                  value={formData.description}
+                <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Description</label>
+                <textarea required rows={3} value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-colors resize-none"
-                  placeholder="Describe your service..."
-                />
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all resize-none"
+                  placeholder="Describe your service..." />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Icon</label>
-                <div className="flex flex-wrap gap-2">
-                  {iconOptions.map((icon) => (
-                    <button
-                      key={icon}
-                      type="button"
-                      onClick={() => setFormData({ ...formData, icon })}
-                      className={`p-3 rounded-lg transition-colors ${
-                        formData.icon === icon
-                          ? 'bg-purple-500/20 text-purple-400 border border-purple-500/50'
-                          : 'bg-white/5 text-gray-400 hover:bg-white/10'
-                      }`}
-                    >
-                      {getIconComponent(icon)}
-                    </button>
-                  ))}
+                <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Icon</label>
+                <div className="relative">
+                  <button type="button" onClick={() => setShowIconPicker(!showIconPicker)}
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)] transition-all w-full">
+                    <div className="w-10 h-10 rounded-lg bg-[var(--accent-muted)] flex items-center justify-center text-[var(--accent)]">
+                      {activeIcon ? <activeIcon.icon className="w-5 h-5" /> : <Code className="w-5 h-5" />}
+                    </div>
+                    <span className="text-sm text-[var(--text-primary)]">{formData.icon}</span>
+                  </button>
+                  {showIconPicker && (
+                    <div className="absolute top-full left-0 right-0 mt-2 p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border)] shadow-xl z-10">
+                      <div className="grid grid-cols-6 gap-2">
+                        {iconOptions.map((opt) => {
+                          const Icon = opt.icon;
+                          const selected = formData.icon === opt.name;
+                          return (
+                            <button key={opt.name} type="button" onClick={() => { setFormData({ ...formData, icon: opt.name }); setShowIconPicker(false); }}
+                              className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-all ${selected ? 'bg-[var(--accent-muted)] border border-[var(--accent)]/30' : 'hover:bg-[var(--bg-glass)] border border-transparent'}`}
+                              title={opt.name}>
+                              <Icon className={`w-5 h-5 ${selected ? 'text-[var(--accent)]' : 'text-[var(--text-secondary)]'}`} />
+                              <span className={`text-[9px] ${selected ? 'text-[var(--accent)] font-medium' : 'text-[var(--text-muted)]'}`}>{opt.name}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-sm font-medium text-gray-300">Features</label>
-                  <button
-                    type="button"
-                    onClick={() => setShowFeaturePicker(!showFeaturePicker)}
-                    className="text-sm text-purple-400 hover:text-purple-300"
-                  >
+                  <label className="text-sm font-medium text-[var(--text-secondary)]">Features</label>
+                  <button type="button" onClick={() => setShowFeaturePicker(!showFeaturePicker)}
+                    className="text-xs text-[var(--accent)] hover:underline">
                     {showFeaturePicker ? 'Hide Picker' : 'Pick from List'}
                   </button>
                 </div>
-                
+
                 {showFeaturePicker && (
-                  <div className="mb-3 p-4 rounded-lg bg-white/5 border border-white/10 max-h-48 overflow-y-auto">
+                  <div className="mb-3 p-4 rounded-xl bg-[var(--bg-glass)] border border-[var(--border)] max-h-48 overflow-y-auto">
                     <div className="flex flex-wrap gap-2">
                       {availableFeatures.map((feature) => (
-                        <button
-                          key={feature}
-                          type="button"
-                          onClick={() => toggleFeature(feature)}
-                          className={`px-3 py-1 rounded-full text-xs transition-colors ${
-                            formData.features.includes(feature)
-                              ? 'bg-purple-500/20 text-purple-400 border border-purple-500/50'
-                              : 'bg-white/5 text-gray-400 hover:bg-white/10'
-                          }`}
-                        >
+                        <button key={feature} type="button" onClick={() => toggleFeature(feature)}
+                          className={`px-3 py-1.5 rounded-lg text-xs transition-all ${formData.features.includes(feature) ? 'bg-[var(--accent-muted)] text-[var(--accent)] border border-[var(--accent)]/30' : 'bg-[var(--bg-glass)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] border border-[var(--border)]'}`}>
                           {feature}
                         </button>
                       ))}
@@ -325,60 +281,38 @@ export default function ServicesAdminPage() {
                   </div>
                 )}
 
-                <input
-                  type="text"
-                  value={formData.features.join(', ')}
+                <input type="text" value={formData.features.join(', ')}
                   onChange={(e) => setFormData({ ...formData, features: e.target.value.split(',').map(f => f.trim()).filter(Boolean) })}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-colors"
-                  placeholder="AWS, React, MongoDB, CI/CD"
-                />
-                <p className="text-xs text-gray-500 mt-1">Comma-separated features</p>
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all"
+                  placeholder="AWS, React, MongoDB, CI/CD" />
+                <p className="text-xs text-[var(--text-muted)] mt-1">Comma-separated features</p>
               </div>
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Display Order</label>
-                  <input
-                    type="number"
-                    value={formData.order}
+                  <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Display Order</label>
+                  <input type="number" value={formData.order}
                     onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-purple-500 transition-colors"
-                  />
+                    className="w-full px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] transition-all" />
                 </div>
-                <div className="col-span-2 flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}
-                    className={`px-4 py-2 rounded-lg transition-colors ${
-                      formData.isActive ? 'bg-green-500/20 text-green-400' : 'bg-gray-500/20 text-gray-400'
-                    }`}
-                  >
+                <div className="col-span-2 flex items-center gap-3 pt-7">
+                  <button type="button" onClick={() => setFormData({ ...formData, isActive: !formData.isActive })}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${formData.isActive ? 'bg-green-500/10 text-green-400 border border-green-500/30' : 'bg-[var(--bg-glass)] text-[var(--text-muted)] border border-[var(--border)]'}`}>
                     {formData.isActive ? 'Active' : 'Inactive'}
                   </button>
                 </div>
               </div>
 
               <div className="flex gap-4 pt-4">
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  className="flex-1 px-6 py-3 rounded-full font-semibold text-gray-300 bg-white/5 hover:bg-white/10 transition-colors"
-                >
+                <button type="button" onClick={closeModal}
+                  className="flex-1 px-6 py-3 rounded-xl font-medium text-[var(--text-secondary)] bg-[var(--bg-glass)] border border-[var(--border)] hover:bg-[var(--bg-glass)] transition-all">
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50"
-                >
+                <button type="submit" disabled={saving}
+                  className="flex-1 px-6 py-3 rounded-xl bg-[var(--accent)] text-white font-semibold hover:bg-[var(--accent-hover)] transition-all flex items-center justify-center gap-2 disabled:opacity-50">
                   {saving ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      Saving...
-                    </>
-                  ) : (
-                    editingService ? 'Update Service' : 'Add Service'
-                  )}
+                    <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</>
+                  ) : (editingService ? 'Update Service' : 'Add Service')}
                 </button>
               </div>
             </form>
@@ -388,33 +322,21 @@ export default function ServicesAdminPage() {
 
       {deleteConfirm.open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-md rounded-2xl glass p-6"
-          >
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+            className="w-full max-w-md rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border)] p-6">
             <div className="text-center">
-              <div className="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4">
                 <Trash2 className="w-8 h-8 text-red-400" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">Delete Service?</h3>
-              <p className="text-gray-400 mb-6">This action cannot be undone. Are you sure you want to delete this service?</p>
+              <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">Delete Service?</h3>
+              <p className="text-sm text-[var(--text-muted)] mb-6">This action cannot be undone.</p>
               <div className="flex gap-3">
-                <button
-                  onClick={() => setDeleteConfirm({ open: false, id: null })}
-                  className="flex-1 px-6 py-3 rounded-full font-semibold text-gray-300 bg-white/5 hover:bg-white/10 transition-colors"
-                >
+                <button onClick={() => setDeleteConfirm({ open: false, id: null })}
+                  className="flex-1 px-6 py-3 rounded-xl font-medium text-[var(--text-secondary)] bg-[var(--bg-glass)] border border-[var(--border)] hover:bg-[var(--bg-glass)] transition-all">
                   Cancel
                 </button>
-                <button
-                  onClick={() => {
-                    if (deleteConfirm.id) {
-                      handleDelete(deleteConfirm.id);
-                      setDeleteConfirm({ open: false, id: null });
-                    }
-                  }}
-                  className="flex-1 px-6 py-3 rounded-full font-semibold text-white bg-red-600 hover:bg-red-500 transition-colors"
-                >
+                <button onClick={() => { if (deleteConfirm.id) { handleDelete(deleteConfirm.id); setDeleteConfirm({ open: false, id: null }); } }}
+                  className="flex-1 px-6 py-3 rounded-xl font-semibold text-white bg-red-600 hover:bg-red-500 transition-all">
                   Delete
                 </button>
               </div>
