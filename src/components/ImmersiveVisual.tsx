@@ -16,6 +16,9 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
   const scrollRotate = useSpring(useTransform(scrollYProgress, [0, 1], [-13, 13]), { stiffness: 65, damping: 22 });
   const scrollY = useSpring(useTransform(scrollYProgress, [0, 1], [54, -54]), { stiffness: 65, damping: 22 });
   const scrollScale = useTransform(scrollYProgress, [0, .5, 1], [.88, 1.04, .9]);
+  const gridY = useTransform(scrollYProgress, [0, 1], [22, -22]);
+  const depthOneY = useTransform(scrollYProgress, [0, 1], [35, -45]);
+  const depthTwoY = useTransform(scrollYProgress, [0, 1], [-25, 35]);
   const compact = variant === 'compact';
   const motionStyle = reduceMotion ? {} : {
     rotateX: scrollRotate,
@@ -36,7 +39,7 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
       aria-label="Interactive three-dimensional Devverse architectural composition"
       role="img"
     >
-      <motion.div className="dv-scene__grid" style={reduceMotion ? {} : { y: useTransform(scrollYProgress, [0, 1], [22, -22]) }} />
+      <motion.div className="dv-scene__grid" style={reduceMotion ? {} : { y: gridY }} />
       <motion.div className="dv-scene__assembly" style={motionStyle} animate={reduceMotion ? undefined : { rotateX: tilt.x, rotateY: tilt.y }} transition={{ type: 'spring', stiffness: 75, damping: 19 }}>
         <motion.div className="dv-scene__orbit dv-scene__orbit--one" animate={reduceMotion ? undefined : { rotateZ: 360 }} transition={{ duration: 32, repeat: Infinity, ease: 'linear' }} />
         <motion.div className="dv-scene__orbit dv-scene__orbit--two" animate={reduceMotion ? undefined : { rotateZ: -360 }} transition={{ duration: 46, repeat: Infinity, ease: 'linear' }} />
@@ -52,8 +55,8 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
         <motion.div className="dv-scene__module dv-scene__module--left" animate={reduceMotion ? undefined : { y: [0, -9, 0], rotateZ: [8, 4, 8] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}><span>03</span><i /></motion.div>
         <div className="dv-scene__beam" />
       </motion.div>
-      <motion.div className="dv-scene__depth-mark dv-scene__depth-mark--one" style={reduceMotion ? {} : { y: useTransform(scrollYProgress, [0, 1], [35, -45]) }}>PRODUCT / SYSTEMS / EXPERIENCE</motion.div>
-      <motion.div className="dv-scene__depth-mark dv-scene__depth-mark--two" style={reduceMotion ? {} : { y: useTransform(scrollYProgress, [0, 1], [-25, 35]) }}>Z GROUP DIGITAL</motion.div>
+      <motion.div className="dv-scene__depth-mark dv-scene__depth-mark--one" style={reduceMotion ? {} : { y: depthOneY }}>PRODUCT / SYSTEMS / EXPERIENCE</motion.div>
+      <motion.div className="dv-scene__depth-mark dv-scene__depth-mark--two" style={reduceMotion ? {} : { y: depthTwoY }}>Z GROUP DIGITAL</motion.div>
       <div className="dv-scene__label"><span className="dv-live-dot" />{label}</div>
       <div className="dv-scene__coordinates">31°32' N&nbsp; / &nbsp;74°21' E</div>
     </div>
