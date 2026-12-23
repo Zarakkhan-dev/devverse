@@ -90,7 +90,7 @@ export default function Contact() {
                           <h3 className="text-lg font-bold text-[var(--text-primary)]">Address</h3>
                         </div>
                         <p className="text-[var(--text-secondary)] text-sm leading-relaxed whitespace-pre-line">
-                          {siteInfo?.address || '123 Tech Avenue, Innovation District\nSan Francisco, CA 94102'}
+                          {siteInfo?.address || 'Remote'}
                         </p>
                       </div>
                     </div>
