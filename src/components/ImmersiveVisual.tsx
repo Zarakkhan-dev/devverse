@@ -40,7 +40,7 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
       role="img"
     >
       <motion.div className="dv-scene__grid" style={reduceMotion ? {} : { y: gridY }} />
-      <motion.div className="dv-scene__assembly" style={motionStyle} animate={reduceMotion ? undefined : { rotateX: tilt.x, rotateY: tilt.y }} transition={{ type: 'spring', stiffness: 75, damping: 19 }}>
+      <motion.div className="dv-scene__assembly" style={motionStyle} animate={reduceMotion ? undefined : { rotateY: tilt.y, rotateZ: tilt.x }} transition={{ type: 'spring', stiffness: 75, damping: 19 }}>
         <motion.div className="dv-scene__orbit dv-scene__orbit--one" animate={reduceMotion ? undefined : { rotateZ: 360 }} transition={{ duration: 32, repeat: Infinity, ease: 'linear' }} />
         <motion.div className="dv-scene__orbit dv-scene__orbit--two" animate={reduceMotion ? undefined : { rotateZ: -360 }} transition={{ duration: 46, repeat: Infinity, ease: 'linear' }} />
         <div className="dv-scene__frame dv-scene__frame--back" />
