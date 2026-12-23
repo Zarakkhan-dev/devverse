@@ -107,7 +107,7 @@ export default function Contact() {
                           <h3 className="text-lg font-bold text-[var(--text-primary)]">Email</h3>
                         </div>
                         <div className="text-[var(--text-secondary)] text-sm space-y-2">
-                          {siteInfo?.emails?.map((e, i) => <p key={i} className="hover:text-[var(--accent)] transition-colors">{e}</p>) || <><p className="hover:text-[var(--accent)] transition-colors">hello@devverse.tech</p><p className="hover:text-[var(--accent)] transition-colors">careers@devverse.tech</p></>}
+                          {(siteInfo?.emails?.filter(Boolean).length ? siteInfo.emails.filter(Boolean) : ['zarak.khan.swe@gmail.com']).map((e, i) => <a key={i} href={\`mailto:\${e}\`} className="block hover:text-[var(--accent)] transition-colors">{e}</a>)}
                         </div>
                       </div>
                     </div>
@@ -124,7 +124,7 @@ export default function Contact() {
                           <h3 className="text-lg font-bold text-[var(--text-primary)]">Phone</h3>
                         </div>
                         <div className="text-[var(--text-secondary)] text-sm space-y-2">
-                          {siteInfo?.phones?.map((p, i) => <p key={i} className="hover:text-[var(--accent)] transition-colors">{p}</p>) || <p className="hover:text-[var(--accent)] transition-colors">+1 (555) 123-4567</p>}
+                          {(siteInfo?.phones?.filter(Boolean).length ? siteInfo.phones.filter(Boolean) : ['+923101758072']).map((p, i) => <a key={i} href={\`tel:\${p.replace(/[^+\\d]/g, '')}\`} className="block hover:text-[var(--accent)] transition-colors">{p}</a>)}
                         </div>
                       </div>
                     </div>
