@@ -53,7 +53,7 @@ export default function WorkCarousel() {
   return (
     <section className="dvx-work" id="work" aria-labelledby="dvx-work-title">
       <div className="dvx-wrap dvx-work__inner">
-        <div className="dvx-work__copy">
+        <div className="dvx-work__copy" data-dvx-reveal>
           <p className="dvx-eyebrow">Our Work</p>
           <h2 className="dvx-h2" id="dvx-work-title">
             Projects that
@@ -68,11 +68,11 @@ export default function WorkCarousel() {
           </Link>
         </div>
 
-        <div className="dvx-work__viewport">
+        <div className="dvx-work__viewport" data-dvx-reveal style={{ '--dvx-i': 1 } as CSSProperties}>
           <ul className="dvx-work__track" style={{ '--dvx-work-index': index } as CSSProperties}>
             {projects.map((project) => (
               <li key={project.title} className="dvx-work__slide">
-                <Link href="/portfolio" className="dvx-work-card">
+                <Link href="/portfolio" className="dvx-work-card" data-dvx-tilt="7">
                   <img src={project.image} alt={project.alt} width={1248} height={832} loading="lazy" decoding="async" />
                   <span className="dvx-work-card__go" aria-hidden="true">
                     <ArrowUpRight size={15} strokeWidth={2} />

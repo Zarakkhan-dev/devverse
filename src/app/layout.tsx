@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} scroll-smooth`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable} scroll-smooth bg-[#f2efe5]`}>
       <body className={`${sans.className} min-h-screen antialiased`}>
         <ToastProvider>{children}</ToastProvider>
       </body>

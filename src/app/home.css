@@ -17,6 +17,11 @@
   --dvx-sans: var(--font-dvx-sans), "Helvetica Neue", Arial, sans-serif;
   --dvx-serif: var(--font-dvx-serif), "Iowan Old Style", Georgia, serif;
   --dvx-work-gap: 14px;
+  --dvx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dvx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dvx-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 30px -24px rgba(40, 42, 28, 0.45);
+  --dvx-shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 30px 46px -26px rgba(40, 42, 28, 0.55);
+  --dvx-focus-ring: 0 0 0 2px var(--dvx-cream), 0 0 0 4px var(--dvx-lime-2);
 }
 
 .dvx {
@@ -33,6 +38,11 @@
   --dvx-sans: var(--font-dvx-sans), "Helvetica Neue", Arial, sans-serif;
   --dvx-serif: var(--font-dvx-serif), "Iowan Old Style", Georgia, serif;
   --dvx-work-gap: 14px;
+  --dvx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dvx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dvx-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 30px -24px rgba(40, 42, 28, 0.45);
+  --dvx-shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 30px 46px -26px rgba(40, 42, 28, 0.55);
+  --dvx-focus-ring: 0 0 0 2px var(--dvx-cream), 0 0 0 4px var(--dvx-lime-2);
 
   position: relative;
   overflow-x: clip;
@@ -48,6 +58,12 @@
 
 html {
   background-color: #f2efe5;
+  scroll-padding-top: 92px;
+}
+
+.dvx :where(a, button):focus-visible {
+  outline: 2px solid var(--dvx-lime-2);
+  outline-offset: 3px;
 }
 
 .dvx :where(h1, h2, h3, h4, p, ul, ol, li, figure, blockquote) {
@@ -107,6 +123,7 @@ html {
   border-radius: 50%;
   background: var(--dvx-lime-2);
   box-shadow: 0 0 0 3px rgba(150, 214, 36, 0.18);
+  animation: dvx-pulse 3.2s ease-in-out infinite;
 }
 
 .dvx-eyebrow--on-dark {
@@ -340,15 +357,36 @@ html {
   align-items: center;
   border-bottom: 1px solid transparent;
   color: var(--dvx-ink);
-  transition: height 0.3s, background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+  transition: height 0.35s var(--dvx-ease), background 0.3s, border-color 0.3s, backdrop-filter 0.3s, box-shadow 0.35s;
 }
 
 .dvx-header.is-scrolled {
   height: 66px;
   border-bottom-color: rgba(16, 18, 16, 0.08);
-  background: rgba(242, 239, 229, 0.88);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: rgba(242, 239, 229, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
+  box-shadow: 0 22px 44px -38px rgba(16, 18, 16, 0.7);
+}
+
+.dvx-header__progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(150, 214, 36, 0), var(--dvx-lime-2) 18%, var(--dvx-lime) 82%, rgba(201, 238, 79, 0));
+  transform: scaleX(var(--dvx-progress, 0));
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--dvx-ease);
+}
+
+.dvx-header.is-scrolled .dvx-header__progress,
+.dvx-header.is-menu-open .dvx-header__progress {
+  opacity: 1;
 }
 
 .dvx-header__inner {
@@ -368,31 +406,40 @@ html {
 
 .dvx-nav a {
   position: relative;
-  padding: 6px 0;
+  padding: 8px 2px;
   color: #1b1e18;
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: -0.005em;
-  transition: color 0.2s;
+  transition: color 0.25s, translate 0.35s var(--dvx-ease);
 }
 
 .dvx-nav a::after {
   content: "";
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  bottom: 1px;
+  left: 50%;
+  width: 100%;
   height: 2px;
-  border-radius: 2px;
-  background: var(--dvx-lime-2);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--dvx-lime-2) 18%, var(--dvx-lime-2) 82%, transparent);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s var(--dvx-ease);
+}
+
+.dvx-nav a:hover {
+  color: var(--dvx-ink);
+  translate: 0 -1px;
 }
 
 .dvx-nav a:hover::after,
 .dvx-nav a.is-active::after {
-  transform: scaleX(1);
+  transform: translateX(-50%) scaleX(1);
+}
+
+.dvx-nav a.is-active {
+  color: var(--dvx-ink);
 }
 
 .dvx-header__actions {
@@ -403,63 +450,122 @@ html {
 }
 
 .dvx-burger {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1.5px solid rgba(16, 18, 16, 0.75);
+  border: 0;
   border-radius: 50%;
-  background: transparent;
+  background: var(--dvx-ink);
+  color: var(--dvx-lime);
   cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
+  box-shadow: 0 12px 24px -14px rgba(16, 18, 16, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.5s var(--dvx-spring), background 0.35s, color 0.35s, box-shadow 0.35s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dvx-burger::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0 52%, var(--dvx-lime) 70%, #eefbc2 82%, transparent 94%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.6px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.6px));
+  opacity: 0;
+  transform: scale(0.78) rotate(0deg);
+  transition: opacity 0.35s var(--dvx-ease), transform 0.55s var(--dvx-ease);
+  pointer-events: none;
+}
+
+.dvx-burger:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 16px 28px -14px rgba(16, 18, 16, 0.9), 0 0 0 5px rgba(201, 238, 79, 0.16);
+}
+
+.dvx-burger:hover::before,
+.dvx-burger.is-open::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: dvx-burger-halo 3.4s linear infinite;
+}
+
+.dvx-burger:active {
+  transform: scale(0.94);
+}
+
+.dvx-burger:focus-visible {
+  outline: none;
+  box-shadow: var(--dvx-focus-ring);
 }
 
 .dvx-burger span {
   position: relative;
   display: block;
-  width: 16px;
+  width: 18px;
   height: 12px;
+  transition: transform 0.6s var(--dvx-spring);
 }
 
 .dvx-burger span i {
   position: absolute;
   left: 0;
-  width: 100%;
-  height: 1.6px;
-  border-radius: 2px;
-  background: var(--dvx-ink);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, top 0.3s;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 0.5s var(--dvx-spring), width 0.4s var(--dvx-ease), left 0.4s var(--dvx-ease), opacity 0.25s, top 0.45s var(--dvx-ease);
 }
 
 .dvx-burger span i:nth-child(1) {
   top: 0;
+  width: 100%;
 }
 
 .dvx-burger span i:nth-child(2) {
   top: 5px;
+  left: 38%;
+  width: 62%;
 }
 
 .dvx-burger span i:nth-child(3) {
   top: 10px;
+  width: 100%;
+}
+
+.dvx-burger:hover span i:nth-child(2) {
+  left: 0;
+  width: 100%;
+}
+
+.dvx-burger.is-open {
+  background: var(--dvx-lime);
+  color: var(--dvx-ink);
+  transform: rotate(90deg);
+}
+
+.dvx-burger.is-open:hover {
+  transform: rotate(90deg) scale(1.05);
+}
+
+.dvx-burger.is-open span {
+  transform: rotate(45deg);
+}
+
+.dvx-burger.is-open span i:nth-child(1),
+.dvx-burger.is-open span i:nth-child(3) {
+  top: 5px;
+  width: 100%;
 }
 
 .dvx-burger.is-open span i:nth-child(1) {
-  top: 5px;
-  transform: rotate(45deg);
+  transform: rotate(90deg);
 }
 
 .dvx-burger.is-open span i:nth-child(2) {
   opacity: 0;
-}
-
-.dvx-burger.is-open span i:nth-child(3) {
-  top: 5px;
-  transform: rotate(-45deg);
-}
-
-.dvx-burger:hover {
-  background: rgba(16, 18, 16, 0.06);
+  transform: scaleX(0);
 }
 
 /* ---------- Menu overlay ---------- */
@@ -468,6 +574,15 @@ html {
   position: fixed;
   z-index: 95;
   inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.5s;
+}
+
+.dvx-menu-layer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
 .dvx-menu-layer__scrim {
@@ -477,10 +592,15 @@ html {
   padding: 0;
   border: 0;
   background: rgba(10, 12, 8, 0.42);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   cursor: default;
-  animation: dvx-fade-in 0.3s ease both;
+  opacity: 0;
+  transition: opacity 0.45s var(--dvx-ease);
+}
+
+.dvx-menu-layer.is-open .dvx-menu-layer__scrim {
+  opacity: 1;
 }
 
 .dvx-menu {
@@ -488,10 +608,18 @@ html {
   max-height: 100dvh;
   overflow-y: auto;
   padding: 100px 0 36px;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 32px 32px;
   background: var(--dvx-cream);
   box-shadow: 0 34px 70px rgba(10, 12, 8, 0.3);
-  animation: dvx-menu-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  transform: translate3d(0, -24px, 0) rotateX(-9deg) scale(0.985);
+  transform-origin: top center;
+  transition: opacity 0.4s var(--dvx-ease), transform 0.55s var(--dvx-ease);
+}
+
+.dvx-menu-layer.is-open .dvx-menu {
+  opacity: 1;
+  transform: none;
 }
 
 .dvx-menu__inner {
@@ -503,6 +631,7 @@ html {
 .dvx-menu__nav {
   display: flex;
   flex-direction: column;
+  perspective: 900px;
 }
 
 .dvx-menu__nav a {
@@ -515,7 +644,12 @@ html {
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.1;
-  transition: padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s;
+  transition: padding-left 0.35s var(--dvx-ease), color 0.25s;
+}
+
+.dvx-menu-layer.is-open .dvx-menu__nav a {
+  animation: dvx-menu-link 0.75s var(--dvx-ease) both;
+  animation-delay: calc(90ms + var(--dvx-i, 0) * 55ms);
 }
 
 .dvx-menu__nav a small {
@@ -524,22 +658,35 @@ html {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
+  transition: color 0.25s;
+}
+
+.dvx-menu__nav a span {
+  transition: translate 0.4s var(--dvx-ease);
 }
 
 .dvx-menu__nav a svg {
   margin-left: auto;
   align-self: center;
   opacity: 0.35;
-  transition: opacity 0.25s, transform 0.3s;
+  transition: opacity 0.25s, transform 0.35s var(--dvx-spring);
 }
 
 .dvx-menu__nav a:hover {
   padding-left: 14px;
 }
 
+.dvx-menu__nav a:hover small {
+  color: #639213;
+}
+
+.dvx-menu__nav a:hover span {
+  translate: 2px 0;
+}
+
 .dvx-menu__nav a:hover svg {
   opacity: 1;
-  transform: translate(3px, -3px);
+  transform: translate(4px, -4px) rotate(4deg);
 }
 
 .dvx-menu__side {
@@ -548,6 +695,11 @@ html {
   justify-content: space-between;
   gap: 30px;
   padding-top: 8px;
+}
+
+.dvx-menu-layer.is-open .dvx-menu__side {
+  animation: dvx-menu-side 0.8s var(--dvx-ease) both;
+  animation-delay: calc(140ms + var(--dvx-i, 0) * 55ms);
 }
 
 .dvx-menu__label {
@@ -573,12 +725,19 @@ html {
   gap: 14px;
   padding-bottom: 9px;
   border-bottom: 1px solid rgba(16, 18, 16, 0.1);
+  transition: padding-left 0.3s var(--dvx-ease), border-color 0.3s;
+}
+
+.dvx-menu__products a:hover {
+  padding-left: 6px;
+  border-color: rgba(150, 214, 36, 0.55);
 }
 
 .dvx-menu__products b {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.015em;
+  transition: color 0.25s;
 }
 
 .dvx-menu__products small {
@@ -625,12 +784,19 @@ html {
   pointer-events: none;
 }
 
+.dvx-hero__decor .dvx-ring {
+  transform: translate3d(0, var(--dvx-shift, 0px), 0);
+  will-change: transform;
+  animation: dvx-spin var(--dvx-spin, 46s) linear infinite;
+}
+
 .dvx-hero__ring-tl {
   top: 42px;
   left: -148px;
   width: 208px;
   height: 208px;
   --ring: 20px;
+  --dvx-spin: 38s;
   opacity: 0.9;
 }
 
@@ -640,6 +806,7 @@ html {
   width: 306px;
   height: 306px;
   --ring: 26px;
+  --dvx-spin: 54s;
   opacity: 0.9;
 }
 
@@ -649,6 +816,7 @@ html {
   width: 360px;
   height: 360px;
   --ring: 28px;
+  --dvx-spin: 66s;
   opacity: 0.9;
 }
 
@@ -659,6 +827,7 @@ html {
   grid-template-columns: 43% minmax(0, 1fr);
   align-items: center;
   min-height: 404px;
+  perspective: 1400px;
 }
 
 .dvx-hero__copy {
@@ -742,6 +911,14 @@ html {
 .dvx-hero__stage {
   position: relative;
   height: 404px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--dvx-tilt-x, 0deg)) rotateY(var(--dvx-tilt-y, 0deg));
+  transition: transform 0.8s var(--dvx-ease);
+  will-change: transform;
+}
+
+.dvx-hero__stage.is-tilting {
+  transition: transform 0.14s linear;
 }
 
 .dvx-hero__art {
@@ -751,7 +928,8 @@ html {
   width: 119%;
   max-width: none;
   height: auto;
-  transform: translateY(-50%);
+  transform: translate3d(0, calc(-50% + var(--dvx-shift, 0px)), 0);
+  will-change: transform;
   user-select: none;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 84%, transparent 100%),
@@ -804,7 +982,8 @@ html {
   left: -1%;
   width: 178px;
   justify-content: space-between;
-  transform: rotate(-1.5deg);
+  --dvx-z: 84px;
+  rotate: -1.5deg;
   animation: dvx-float 6s ease-in-out infinite;
 }
 
@@ -842,7 +1021,8 @@ html {
   top: 36%;
   left: 62%;
   width: 196px;
-  transform: rotate(1.2deg);
+  --dvx-z: 118px;
+  rotate: 1.2deg;
   animation: dvx-float 6.6s ease-in-out 0.5s infinite;
 }
 
@@ -929,11 +1109,6 @@ html {
   background: linear-gradient(180deg, #f5f2e9 0%, #e7e3d4 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 32px -24px rgba(40, 42, 28, 0.5);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s;
-}
-
-.dvx-product:hover {
-  transform: translateY(-4px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 26px 38px -24px rgba(40, 42, 28, 0.55);
 }
 
 .dvx-product__img {
@@ -1205,11 +1380,6 @@ html {
   background: linear-gradient(168deg, #f8f5ee 0%, #eae6d8 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 30px -24px rgba(40, 42, 28, 0.45);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s;
-}
-
-.dvx-service:hover {
-  transform: translateY(-4px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 36px -24px rgba(40, 42, 28, 0.5);
 }
 
 .dvx-service__icon {
@@ -1832,6 +2002,182 @@ html {
   text-transform: uppercase;
 }
 
+/* ---------- Depth, parallax & reveal layer ---------- */
+
+.dvx [data-dvx-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s var(--dvx-ease), transform 0.85s var(--dvx-ease);
+  transition-delay: calc(var(--dvx-i, 0) * 65ms);
+}
+
+.dvx [data-dvx-reveal].is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dvx-group__bg {
+  transform: translate3d(0, var(--dvx-shift, 0px), 0) scale(1.24);
+  will-change: transform;
+}
+
+.dvx-group__ribbon--left,
+.dvx-group__ribbon--right {
+  transform: translate3d(0, var(--dvx-shift, 0px), 0);
+  will-change: transform;
+}
+
+.dvx-vision__scene img {
+  transform: translate3d(0, var(--dvx-shift, 0px), 0) scale(1.16);
+  will-change: transform;
+}
+
+.dvx-footer__decor img {
+  transform: translate3d(0, var(--dvx-shift, 0px), 0);
+  will-change: transform;
+}
+
+.dvx-products__grid > li,
+.dvx-services__grid > li,
+.dvx-work__slide {
+  perspective: 1100px;
+}
+
+.dvx-product,
+.dvx-service,
+.dvx-work-card {
+  transform: translate3d(0, var(--dvx-lift, 0px), 0) rotateX(var(--dvx-tilt-x, 0deg)) rotateY(var(--dvx-tilt-y, 0deg));
+  transition: transform 0.6s var(--dvx-ease), box-shadow 0.5s var(--dvx-ease), border-color 0.3s;
+  will-change: transform;
+}
+
+.dvx-product.is-tilting,
+.dvx-service.is-tilting,
+.dvx-work-card.is-tilting {
+  transition: transform 0.12s linear, box-shadow 0.4s var(--dvx-ease), border-color 0.3s;
+}
+
+.dvx-service {
+  position: relative;
+  overflow: hidden;
+}
+
+.dvx-product:hover,
+.dvx-service:hover {
+  --dvx-lift: -6px;
+  border-color: rgba(150, 214, 36, 0.55);
+  box-shadow: var(--dvx-shadow-lift), 0 0 0 1px rgba(150, 214, 36, 0.32);
+}
+
+.dvx-work-card:hover {
+  --dvx-lift: -5px;
+  box-shadow: 0 32px 46px -26px rgba(20, 22, 14, 0.75);
+}
+
+.dvx-product__body {
+  z-index: 2;
+}
+
+.dvx-service > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dvx-product::after,
+.dvx-service::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--dvx-mx, 50%) var(--dvx-my, 50%), rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 62%);
+  opacity: 0;
+  transition: opacity 0.4s var(--dvx-ease);
+  pointer-events: none;
+}
+
+.dvx-product:hover::after,
+.dvx-service:hover::after {
+  opacity: 0.7;
+}
+
+.dvx-work-card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--dvx-mx, 50%) var(--dvx-my, 50%), rgba(201, 238, 79, 0.24), rgba(201, 238, 79, 0) 62%);
+  opacity: 0;
+  transition: opacity 0.4s var(--dvx-ease);
+  pointer-events: none;
+}
+
+.dvx-work-card:hover::before {
+  opacity: 1;
+}
+
+.dvx-testimonials {
+  perspective: 1200px;
+}
+
+.dvx-quote {
+  transform: rotateX(var(--dvx-tilt-x, 0deg)) rotateY(var(--dvx-tilt-y, 0deg));
+  transition: transform 0.6s var(--dvx-ease), box-shadow 0.5s var(--dvx-ease);
+}
+
+.dvx-quote.is-tilting {
+  transition: transform 0.12s linear, box-shadow 0.4s var(--dvx-ease);
+}
+
+.dvx-quote:hover {
+  box-shadow: 0 26px 40px -28px rgba(30, 32, 22, 0.55);
+}
+
+.dvx-cta__bar {
+  transition: transform 0.5s var(--dvx-ease), box-shadow 0.5s var(--dvx-ease);
+}
+
+.dvx-cta__bar:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 60px -24px rgba(10, 12, 8, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dvx-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.dvx-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.75s var(--dvx-ease);
+  pointer-events: none;
+}
+
+.dvx-btn:hover::after {
+  transform: translateX(130%);
+}
+
+.dvx-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.dvx-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--dvx-focus-ring);
+}
+
+.dvx-btn--dark:hover:focus-visible,
+.dvx-btn--lime:hover:focus-visible {
+  box-shadow: var(--dvx-focus-ring), 0 14px 26px -14px rgba(16, 18, 16, 0.5);
+}
+
+.dvx-eyebrow--on-dark::before {
+  box-shadow: 0 0 0 3px rgba(201, 238, 79, 0.22);
+}
+
 /* ---------- Motion ---------- */
 
 .dvx-rise {
@@ -1849,33 +2195,57 @@ html {
   }
 }
 
-@keyframes dvx-fade-in {
+@keyframes dvx-menu-link {
   from {
     opacity: 0;
+    transform: translate3d(0, 26px, -40px) rotateX(-32deg);
   }
   to {
     opacity: 1;
+    transform: none;
   }
 }
 
-@keyframes dvx-menu-in {
+@keyframes dvx-menu-side {
   from {
     opacity: 0;
-    transform: translateY(-26px);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 @keyframes dvx-float {
   0%,
   100% {
-    translate: 0 0;
+    translate: 0 0 var(--dvx-z, 0px);
   }
   50% {
-    translate: 0 -7px;
+    translate: 0 -7px var(--dvx-z, 0px);
+  }
+}
+
+@keyframes dvx-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes dvx-burger-halo {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes dvx-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(150, 214, 36, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(150, 214, 36, 0.1);
   }
 }
 
@@ -2016,11 +2386,17 @@ html {
   .dvx-hero__inner {
     grid-template-columns: 1fr;
     min-height: 0;
+    perspective: none;
   }
 
   .dvx-hero__stage {
     height: 380px;
     margin-top: 8px;
+    transform: none;
+  }
+
+  .dvx-callout {
+    --dvx-z: 0px;
   }
 
   .dvx-hero__art {
@@ -2034,7 +2410,8 @@ html {
   }
 
   .dvx-callout--right {
-    top: 40%;
+    top: auto;
+    bottom: 8px;
     left: auto;
     right: 2%;
   }
@@ -2150,8 +2527,8 @@ html {
   }
 
   .dvx-burger {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
 
   .dvx-logo__mark {
@@ -2339,9 +2716,38 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .dvx *,
   .dvx *::before,
-  .dvx *::after {
+  .dvx *::after,
+  .dvx-header,
+  .dvx-header *,
+  .dvx-header *::before,
+  .dvx-header *::after,
+  .dvx-menu-layer,
+  .dvx-menu-layer *,
+  .dvx-menu-layer *::before,
+  .dvx-menu-layer *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .dvx [data-dvx-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .dvx-hero__stage,
+  .dvx-product,
+  .dvx-service,
+  .dvx-work-card,
+  .dvx-quote {
+    transform: none !important;
+  }
+
+  .dvx-hero__stage.is-tilting,
+  .dvx-product.is-tilting,
+  .dvx-service.is-tilting,
+  .dvx-work-card.is-tilting,
+  .dvx-quote.is-tilting {
+    transform: none !important;
   }
 }

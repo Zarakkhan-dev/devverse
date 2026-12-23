@@ -5,7 +5,7 @@ export default function CtaBanner() {
   return (
     <section className="dvx-cta" aria-labelledby="dvx-cta-title">
       <div className="dvx-wrap">
-        <div className="dvx-cta__bar">
+        <div className="dvx-cta__bar" data-dvx-reveal>
           <span className="dvx-cta__icon" aria-hidden="true">
             <Send size={24} strokeWidth={1.6} />
           </span>

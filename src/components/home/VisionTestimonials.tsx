@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -39,12 +40,21 @@ export default function VisionTestimonials() {
   return (
     <section className="dvx-vision" aria-labelledby="dvx-vision-title">
       <div className="dvx-vision__scene" aria-hidden="true">
-        <img src="/home/vision-scene.webp" alt="" width={1536} height={640} loading="lazy" decoding="async" />
+        <img
+          src="/home/vision-scene.webp"
+          alt=""
+          width={1536}
+          height={640}
+          loading="lazy"
+          decoding="async"
+          data-dvx-parallax="0.3"
+          data-dvx-parallax-max="28"
+        />
       </div>
       <div className="dvx-vision__fade" aria-hidden="true" />
 
       <div className="dvx-wrap dvx-vision__inner">
-        <div className="dvx-vision__copy">
+        <div className="dvx-vision__copy" data-dvx-reveal>
           <p className="dvx-eyebrow">Our Vision</p>
           <h2 className="dvx-h2" id="dvx-vision-title">
             Engineering a
@@ -61,11 +71,11 @@ export default function VisionTestimonials() {
 
         <div className="dvx-vision__spacer" aria-hidden="true" />
 
-        <div className="dvx-testimonials">
+        <div className="dvx-testimonials" data-dvx-reveal style={{ '--dvx-i': 1 } as CSSProperties}>
           <p className="dvx-eyebrow">Testimonials</p>
           <h2 className="dvx-testimonials__title">Trusted by visionary clients</h2>
 
-          <figure className="dvx-quote">
+          <figure className="dvx-quote" data-dvx-tilt="4">
             <span className="dvx-quote__mark" aria-hidden="true">
               “
             </span>

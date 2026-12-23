@@ -30,8 +30,26 @@ export default function SiteFooter() {
   return (
     <footer className="dvx-footer" aria-label="Site footer">
       <div className="dvx-footer__decor" aria-hidden="true">
-        <img src="/home/footer-leaves-left.webp" alt="" width={880} height={576} loading="lazy" decoding="async" />
-        <img src="/home/footer-leaves-right.webp" alt="" width={880} height={576} loading="lazy" decoding="async" />
+        <img
+          src="/home/footer-leaves-left.webp"
+          alt=""
+          width={880}
+          height={576}
+          loading="lazy"
+          decoding="async"
+          data-dvx-parallax="0.22"
+          data-dvx-parallax-max="18"
+        />
+        <img
+          src="/home/footer-leaves-right.webp"
+          alt=""
+          width={880}
+          height={576}
+          loading="lazy"
+          decoding="async"
+          data-dvx-parallax="0.3"
+          data-dvx-parallax-max="20"
+        />
       </div>
 
       <div className="dvx-wrap dvx-footer__inner">
