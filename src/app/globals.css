@@ -397,3 +397,53 @@
 .dv-project__visual img{display:block;filter:saturate(.78) contrast(1.04)}
 .dv-project__visual:hover img{filter:saturate(1) contrast(1.04)}
 @media(prefers-reduced-motion:reduce){.dv-product-art__halo,.dv-product-art__orbit{transition:none!important}}
+
+
+/* Approved screenshot: header, visual cards and section rhythm */
+.dv-nav{height:62px;background:rgba(244,242,233,.88);backdrop-filter:blur(18px);border-bottom:1px solid #d9d7cc55}
+.dv-nav__inner{width:min(1320px,calc(100% - 9.2vw));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px}
+.dv-nav__links{justify-content:center;gap:27px}
+.dv-nav__links a{font-size:10px;font-weight:600;color:#44473f}
+.dv-nav__cta{justify-self:end;padding:11px 16px;border-radius:999px;font-size:9px}
+.dv-nav__toggle{display:grid;place-items:center;width:28px;height:28px;border:1px solid #9b9d91;border-radius:50%;background:transparent;color:#171916;margin-left:9px}
+.dv-nav__inner{grid-template-columns:auto 1fr auto auto}
+.dv-nav__inner>.dv-brand{grid-column:1}
+.dv-nav__links{grid-column:2}
+.dv-nav__cta{grid-column:3}
+.dv-nav__toggle{grid-column:4}
+.dv-brand__symbol{font-size:29px;letter-spacing:-.13em}
+.dv-brand__name{font-size:11px;letter-spacing:.14em}
+.dv-brand__name small{font-size:7px}
+.dv-nav--scrolled{height:58px;box-shadow:0 6px 25px #1719160b}
+.dv-product-art{height:105px}
+.dv-product-art__object{width:100%;height:100%;background:transparent!important;border:0;box-shadow:none;transform:none!important;display:grid;place-items:center}
+.dv-product-art__object svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 5px #17191620)}
+.dv-product-art__object:before,.dv-product-art__object:after{display:none}
+.dv-product-art__halo{width:150px;height:62px;transform:rotate(-9deg)}
+.dv-product-art__orbit{width:175px;height:48px}
+.dv-product-card--driver .dv-product-art__object svg{width:112%;height:112%}
+.dv-product-card--academy .dv-product-art__object svg{width:93%;height:100%}
+.dv-product-card--estate .dv-product-art__object svg{width:108%;height:110%}
+.dv-product-card--zpos .dv-product-art__object svg{width:91%;height:108%}
+.dv-product-card--zems .dv-product-art__object svg{width:105%;height:100%}
+.dv-product-grid .dv-product-card.dv-product-card--visual{height:160px;padding-top:97px}
+.dv-product-grid .dv-product-card:hover .dv-product-art__object{transform:none!important}
+.dv-product-grid .dv-product-card:hover .dv-product-art__object svg{transform:translateY(-4px) scale(1.04);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dv-group__architecture{align-items:end}
+.dv-group-building{width:240px;height:235px;clip-path:polygon(0 12%,78% 0,100% 10%,100% 100%,0 100%);background:linear-gradient(110deg,#a5b19a,#29342a 38%,#161d17 70%,#77836e);box-shadow:24px 20px 55px #0009}
+.dv-group-building:before{inset:10px;background:repeating-linear-gradient(90deg,transparent 0 34px,#d9e6c477 35px 37px),repeating-linear-gradient(0deg,transparent 0 29px,#d9e6c477 30px 32px)}
+.dv-group-building>span{font-family:Arial,sans-serif;font-size:86px;color:#d5e4bb}
+.dv-service-tile{border-radius:12px;min-height:95px}
+.dv-service-tile__icon{background:transparent;border:0;width:28px;height:28px}
+.dv-service-tile__icon svg{width:25px;height:25px;stroke-width:1.65}
+.dv-work__list{grid-template-columns:.9fr 1fr 1.2fr}
+.dv-project__visual{height:225px;border-radius:9px}
+.dv-final__inner{border-radius:16px;padding:21px 27px}
+@media(max-width:760px){
+ .dv-nav__inner{grid-template-columns:1fr auto auto;gap:10px}
+ .dv-nav__inner>.dv-brand{grid-column:1}
+ .dv-nav__cta{display:none}
+ .dv-nav__toggle{grid-column:3;display:grid}
+ .dv-nav__links{display:none}
+ .dv-product-grid .dv-product-card.dv-product-card--visual{height:154px;padding-top:94px}
+}
