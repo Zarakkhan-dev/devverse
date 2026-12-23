@@ -22,7 +22,7 @@ export default function Navbar() {
   useEffect(() => { const update = () => setScrolled(window.scrollY > 28); update(); window.addEventListener('scroll', update, { passive: true }); return () => window.removeEventListener('scroll', update); }, []);
   useEffect(() => { setOpen(false); }, [pathname]);
   return <>
-    <motion.header className={\`dv-nav \${scrolled ? 'dv-nav--scrolled' : ''}\`} initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, ease: [0.22, 1, .36, 1] }}>
+    <motion.header className={`dv-nav ${scrolled ? 'dv-nav--scrolled' : ''}`} initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .55, ease: [0.22, 1, .36, 1] }}>
       <div className="dv-nav__inner">
         <Link href="/" className="dv-brand" aria-label="Devverse home"><span className="dv-brand__symbol">D<span>.</span></span><span className="dv-brand__name">DEVVERSE<small>IT SOLUTION</small></span></Link>
         <nav className="dv-nav__links" aria-label="Main navigation">{links.map(link => <Link key={link.href} href={link.href} className={pathname === link.href || (link.href === '/portfolio' && pathname.startsWith('/portfolio/')) ? 'is-active' : ''}>{link.name}</Link>)}</nav>
