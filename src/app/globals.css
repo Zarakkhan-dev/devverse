@@ -51,3 +51,59 @@
  .dv-scene__depth-mark{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.dv-scene__assembly,.dv-scene__grid{will-change:auto}}
+
+
+/* Immersive motion layer — editorial, dimensional, restrained */
+.dv-hero{min-height:820px;padding-top:150px}
+.dv-hero__inner{gap:54px}
+.dv-hero__art{position:relative;transform-style:preserve-3d}
+.dv-hero__art:before{content:"";position:absolute;inset:12% 8%;background:radial-gradient(ellipse,#c8f16924,transparent 68%);filter:blur(26px);pointer-events:none}
+.dv-hero h1{max-width:700px}
+.dv-scene{overflow:visible;perspective:1300px}
+.dv-scene__assembly{transform-style:preserve-3d;filter:drop-shadow(0 30px 40px #17191612)}
+.dv-scene__frame{background:linear-gradient(145deg,#ffffff40,transparent 45%);backdrop-filter:blur(1px)}
+.dv-scene__module{backdrop-filter:blur(12px);background:linear-gradient(145deg,#fffefaee,#e1e2d8cc)}
+.dv-scene__data-panel{position:absolute;z-index:5;width:145px;min-height:106px;padding:13px 14px;border:1px solid #a7ab9a;background:linear-gradient(145deg,#fffefae8,#e9e9e0b8);box-shadow:16px 20px 35px #17191618;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:7px;color:#55594e;transform-style:preserve-3d}
+.dv-scene__data-panel--left{left:-84px;top:30px;transform:translateZ(155px) rotateY(12deg) rotateZ(-8deg)}
+.dv-scene__data-panel--right{right:-78px;bottom:22px;transform:translateZ(135px) rotateY(-12deg) rotateZ(7deg)}
+.dv-scene__data-panel>span{font-size:7px;letter-spacing:.15em}
+.dv-scene__data-panel>strong{font-size:28px;line-height:1;color:#171916;letter-spacing:-.07em}
+.dv-scene__data-panel>strong span{color:#9ac747}
+.dv-scene__data-panel>i{height:3px;width:100%;background:#d5d8cb;display:block}
+.dv-scene__data-panel>i b{display:block;width:72%;height:100%;background:#b4dc5b}
+.dv-scene__data-panel>small{font-size:6px;letter-spacing:.1em;color:#818477}
+.dv-scene__data-panel>div{display:flex;gap:4px;height:16px;align-items:end}
+.dv-scene__data-panel>div i{width:9px;background:#b9df69;height:40%}
+.dv-scene__data-panel>div i:nth-child(2){height:80%}
+.dv-scene__data-panel>div i:nth-child(3){height:60%}
+.dv-scene__data-panel>div i:nth-child(4){height:100%}
+.dv-scene__data-chip{position:absolute;z-index:5;left:50%;bottom:78px;padding:8px 12px;border:1px solid #b7bd9e;background:#f8f8f0dd;color:#676c5b;font-size:7px;letter-spacing:.16em;white-space:nowrap;box-shadow:0 10px 25px #17191612;transform:translateX(-50%) translateZ(190px)}
+.dv-scene__orbit{filter:drop-shadow(0 0 5px #c8f16933)}
+.dv-scene__beam{opacity:.7;filter:blur(.3px)}
+.dv-scene__depth-mark{letter-spacing:.24em}
+.dv-scene__grid{background-size:34px 34px;opacity:.35}
+.dv-group__visual .dv-scene{overflow:visible}
+.dv-group__visual .dv-scene__data-panel{display:none}
+.dv-product-grid .dv-product-card{min-height:230px}
+.dv-product-grid .dv-product-card strong{transition:transform .35s;transform-origin:left}
+.dv-product-grid .dv-product-card:hover strong{transform:translateX(5px)}
+.dv-product-grid .dv-product-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#c8f1690c 50%,transparent 75%);transform:translateX(-110%);transition:transform .8s}
+.dv-product-grid .dv-product-card:hover:before{transform:translateX(110%)}
+.dv-intro,.dv-capabilities,.dv-work,.dv-group,.dv-products,.dv-testimonials,.dv-final{position:relative}
+.dv-intro:after,.dv-work:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#17191618,transparent)}
+@media(max-width:980px){
+ .dv-scene__data-panel--left{left:-25px}
+ .dv-scene__data-panel--right{right:-22px}
+}
+@media(max-width:760px){
+ .dv-hero{min-height:auto;padding-top:112px}
+ .dv-scene{overflow:hidden}
+ .dv-scene__data-panel{transform:scale(.78)!important}
+ .dv-scene__data-panel--left{left:-30px;top:18px}
+ .dv-scene__data-panel--right{right:-32px;bottom:20px}
+ .dv-scene__data-chip{bottom:42px;font-size:6px}
+ .dv-group__visual .dv-scene{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ .dv-scene__data-panel,.dv-scene__data-chip{animation:none!important}
+}
