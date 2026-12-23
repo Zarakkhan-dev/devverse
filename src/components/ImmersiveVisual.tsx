@@ -10,7 +10,7 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
   const compact = variant === 'compact';
   return (
     <div
-      className={\`dv-scene \${compact ? 'dv-scene--compact' : ''} \${className}\`}
+      className={`dv-scene ${compact ? 'dv-scene--compact' : ''} ${className}`}
       onMouseMove={(event) => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const rect = event.currentTarget.getBoundingClientRect();
