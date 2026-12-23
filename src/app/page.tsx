@@ -103,11 +103,11 @@ export default function Home() {
               <p className="dv-body">Devverse builds and supports a growing family of digital products. Each product has its own purpose, identity and audience — connected by a shared focus on useful technology.</p>
             </div>
             <div className="dv-product-grid">
-              <Link href="/contact?product=Z%20Driver" className="dv-product-card dv-product-card--featured"><span className="dv-product-card__number">01 / MOBILITY</span><strong>Z Driver</strong><span>Digital platform for driver and mobility workflows.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
-              <Link href="/contact?product=Z%20Academy" className="dv-product-card"><span className="dv-product-card__number">02 / EDUCATION</span><strong>Z Academy</strong><span>A dedicated digital learning and education platform.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
-              <Link href="/contact?product=Z%20Estate" className="dv-product-card"><span className="dv-product-card__number">03 / REAL ESTATE</span><strong>Z Estate</strong><span>Digital experiences and management for real estate.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
-              <Link href="/contact?product=ZPOS" className="dv-product-card"><span className="dv-product-card__number">04 / RETAIL &amp; HOSPITALITY</span><strong>ZPOS</strong><span>Point-of-sale and day-to-day business operations.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
-              <Link href="/contact?product=ZEMS" className="dv-product-card"><span className="dv-product-card__number">05 / ENTERPRISE</span><strong>ZEMS</strong><span>Connected enterprise workflows and management.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=Z%20Driver" className="dv-product-card dv-product-card--featured"><span className="dv-product-card__number">01 / MOBILITY</span><strong>Z Driver</strong><span>Digital platform for driver and mobility workflows.</span><b>Discuss product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=Z%20Academy" className="dv-product-card"><span className="dv-product-card__number">02 / EDUCATION</span><strong>Z Academy</strong><span>A dedicated digital learning and education platform.</span><b>Discuss product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=Z%20Estate" className="dv-product-card"><span className="dv-product-card__number">03 / REAL ESTATE</span><strong>Z Estate</strong><span>Digital experiences and management for real estate.</span><b>Discuss product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=ZPOS" className="dv-product-card"><span className="dv-product-card__number">04 / RETAIL &amp; HOSPITALITY</span><strong>ZPOS</strong><span>Point-of-sale and day-to-day business operations.</span><b>Discuss product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=ZEMS" className="dv-product-card"><span className="dv-product-card__number">05 / ENTERPRISE</span><strong>ZEMS</strong><span>Connected enterprise workflows and management.</span><b>Discuss product <ArrowUpRight size={15} /></b></Link>
             </div>
           </div>
         </section>
