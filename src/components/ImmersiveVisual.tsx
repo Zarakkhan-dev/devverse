@@ -43,6 +43,8 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
       <motion.div className="dv-scene__assembly" style={motionStyle} animate={reduceMotion ? undefined : { rotateY: tilt.y, rotateZ: tilt.x }} transition={{ type: 'spring', stiffness: 75, damping: 19 }}>
         <motion.div className="dv-scene__orbit dv-scene__orbit--one" animate={reduceMotion ? undefined : { rotateZ: 360 }} transition={{ duration: 32, repeat: Infinity, ease: 'linear' }} />
         <motion.div className="dv-scene__orbit dv-scene__orbit--two" animate={reduceMotion ? undefined : { rotateZ: -360 }} transition={{ duration: 46, repeat: Infinity, ease: 'linear' }} />
+        <div className="dv-scene__platform dv-scene__platform--rear" />
+        <div className="dv-scene__platform dv-scene__platform--front" />
         <div className="dv-scene__frame dv-scene__frame--back" />
         <div className="dv-scene__frame dv-scene__frame--middle" />
         <div className="dv-scene__core">
@@ -57,6 +59,7 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
         <motion.div className="dv-scene__data-panel dv-scene__data-panel--right" animate={reduceMotion ? undefined : { y: [0, 13, 0], rotateY: [-9, -14, -9] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}><span>LIVE / PRODUCT FLOW</span><strong>05<span>+</span></strong><small>CONNECTED PRODUCTS</small><div><i /><i /><i /><i /></div></motion.div>
         <motion.div className="dv-scene__data-chip" animate={reduceMotion ? undefined : { y: [0, -8, 0], x: [0, 5, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>DIGITAL / BUILT TO SCALE</motion.div>
         <div className="dv-scene__beam" />
+        <div className="dv-scene__floor-reflection" />
       </motion.div>
       <motion.div className="dv-scene__depth-mark dv-scene__depth-mark--one" style={reduceMotion ? {} : { y: depthOneY }}>PRODUCT / SYSTEMS / EXPERIENCE</motion.div>
       <motion.div className="dv-scene__depth-mark dv-scene__depth-mark--two" style={reduceMotion ? {} : { y: depthTwoY }}>Z GROUP DIGITAL</motion.div>
