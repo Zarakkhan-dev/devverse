@@ -35,7 +35,7 @@ const products = [
 
 function ProductArtwork({ type }: { type: string }) {
   const images: Record<string, { src: string; alt: string; position?: string }> = {
-    driver: { src: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=88', alt: 'Photograph of a premium performance sedan', position: 'center 58%' },
+    driver: { src: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=88', alt: 'Photograph of a premium performance sedan', position: 'center 58%' },
     academy: { src: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=88', alt: 'Graduates celebrating at a university campus', position: 'center 45%' },
     estate: { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=88', alt: 'Contemporary luxury residential property', position: 'center 55%' },
     zpos: { src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=88', alt: 'Retail checkout payment terminal in use', position: 'center 52%' },
