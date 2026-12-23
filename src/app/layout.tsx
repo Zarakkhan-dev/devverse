@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter_Tight, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import './home.css';
+import './pages.css';
 import { ToastProvider } from '@/components/Toast';
 
 const sans = Inter_Tight({

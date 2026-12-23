@@ -16,7 +16,7 @@ export default function ProductFamily() {
           <p className="dvx-section-blurb">
             A powerful ecosystem of digital products, built under the umbrella of Z Group of Companies.
           </p>
-          <Link href="/vision" className="dvx-underline-link">
+          <Link href="/products" className="dvx-underline-link">
             Explore All Products <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>

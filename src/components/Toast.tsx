@@ -44,11 +44,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const getStyles = (type: ToastType) => {
     switch (type) {
       case 'success':
-        return 'bg-green-500/20 border-green-500/50 text-green-400';
+        return 'bg-[#11150f] border-[#c9ee4f]/50 text-[#eaf7bd]';
       case 'error':
-        return 'bg-red-500/20 border-red-500/50 text-red-400';
+        return 'bg-[#11150f] border-red-400/60 text-red-200';
       case 'warning':
-        return 'bg-yellow-500/20 border-yellow-500/50 text-yellow-400';
+        return 'bg-[#11150f] border-amber-300/60 text-amber-100';
     }
   };
 
@@ -66,8 +66,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed inset-0 z-50 pointer-events-none">
-        <div className="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 flex flex-col gap-3">
+      <div className="fixed inset-0 z-[200] pointer-events-none">
+        <div className="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 flex flex-col gap-3">
           {toasts.map((toast) => (
             <div
               key={toast.id}
