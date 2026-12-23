@@ -322,7 +322,7 @@
 .dv-homepage .dv-scene__module--top{top:0;right:-4px}.dv-homepage .dv-scene__module--left{left:-32px;top:150px}.dv-homepage .dv-scene__module--right{right:-30px;bottom:45px}
 .dv-homepage .dv-scene__data-panel--left{left:-105px;top:35px}.dv-homepage .dv-scene__data-panel--right{right:-105px;bottom:20px}
 .dv-homepage .dv-group__visual{display:none}
-.dv-homepage .dv-footer__top{grid-template-columns:1.4fr .8fr .8fr}
+.dv-homepage .dv-footer__top{grid-template-columns:1.25fr .75fr .9fr 1fr}
 @media(max-width:1050px){
  .dv-homepage .dv-shell{width:calc(100% - 52px)}
  .dv-hero__inner{grid-template-columns:.9fr 1.1fr}
