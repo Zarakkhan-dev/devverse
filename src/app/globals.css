@@ -376,3 +376,24 @@
 @media(prefers-reduced-motion:reduce){
  .dv-product-grid .dv-product-card,.dv-product-art__object,.dv-project__visual img{transition:none!important}
 }
+
+
+/* Brand asset and unified icon treatment */
+.dv-scene__core-mark{display:grid;place-items:center}
+.dv-scene__core-mark img{display:block;width:clamp(62px,7vw,92px);height:auto;max-height:88px;object-fit:contain;filter:brightness(0) invert(1)}
+.dv-product-art__object svg,.dv-service-tile__icon svg{width:30px;height:30px;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.dv-service-tile__icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d5dbc8;border-radius:9px;background:#f8f8f1}
+.dv-service-tile__icon svg{width:19px;height:19px}
+.dv-product-art__object{transform-style:preserve-3d;backface-visibility:hidden}
+.dv-product-art__object:before{content:"";position:absolute;inset:-7px;border:1px solid #a9b88b66;border-radius:inherit;transform:translateZ(-10px)}
+.dv-product-art__object:after{content:"";position:absolute;left:12%;right:12%;bottom:-9px;height:8px;background:#9ba58a55;filter:blur(5px);transform:rotateX(75deg)}
+.dv-product-card--driver .dv-product-art__object{background:linear-gradient(145deg,#f8faf4,#d9e0d1)}
+.dv-product-card--academy .dv-product-art__object{background:linear-gradient(145deg,#fffefb,#e7e4d6)}
+.dv-product-card--estate .dv-product-art__object{background:linear-gradient(145deg,#f8f8f1,#d9dfd0)}
+.dv-product-card--zpos .dv-product-art__object{background:linear-gradient(145deg,#fffefb,#e5e2d8)}
+.dv-product-card--zems .dv-product-art__object{background:linear-gradient(145deg,#f7faef,#dce4cc)}
+.dv-product-grid .dv-product-card:hover .dv-product-art__halo{transform:rotate(28deg) scale(1.12);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dv-product-art__halo,.dv-product-art__orbit{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dv-project__visual img{display:block;filter:saturate(.78) contrast(1.04)}
+.dv-project__visual:hover img{filter:saturate(1) contrast(1.04)}
+@media(prefers-reduced-motion:reduce){.dv-product-art__halo,.dv-product-art__orbit{transition:none!important}}
