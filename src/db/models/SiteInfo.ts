@@ -52,15 +52,15 @@ const SiteInfoSchema: Schema = new Schema({
   },
   address: {
     type: String,
-    default: '123 Tech Avenue, Innovation District\nSan Francisco, CA 94102',
+    default: 'Remote',
   },
   emails: {
     type: [String],
-    default: ['hello@devverse.tech', 'careers@devverse.tech'],
+    default: ['zarak.khan.swe@gmail.com'],
   },
   phones: {
     type: [String],
-    default: ['+1 (555) 123-4567'],
+    default: ['+923101758072'],
   },
   siteUrl: {
     type: String,
