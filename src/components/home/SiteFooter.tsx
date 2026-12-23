@@ -79,6 +79,9 @@ export default function SiteFooter() {
                 {product.name}
               </Link>
             ))}
+            <Link href="/products" className="dvx-footer__all">
+              All products
+            </Link>
           </nav>
 
           <div className="dvx-footer__col dvx-footer__contact">
