@@ -7,11 +7,21 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Devverse IT Solution — Digital Engineering & Product Studio",
-  description: "Devverse builds business platforms, custom software and digital products around real-world needs.",
-  keywords: "Devverse, software engineering, business platforms, web development, digital products, ZPOS, ZEMS",
+  description:
+    "Devverse builds business platforms, custom software and digital products around real-world needs.",
+  keywords:
+    "Devverse, software engineering, business platforms, web development, digital products, ZPOS, ZEMS",
   authors: [{ name: "Devverse IT Solution" }],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="scroll-smooth" suppressHydrationWarning><body className={\`\${inter.className} min-h-screen antialiased\`}><ToastProvider>{children}</ToastProvider></body></html>;
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <body className={`${inter.className} min-h-screen antialiased`}>
+        <ToastProvider>{children}</ToastProvider>
+      </body>
+    </html>
+  );
 }
