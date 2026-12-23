@@ -1,25 +1,48 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import { ToastProvider } from "@/components/Toast";
+import type { Metadata, Viewport } from 'next';
+import { Inter_Tight, Instrument_Serif } from 'next/font/google';
+import './globals.css';
+import './home.css';
+import { ToastProvider } from '@/components/Toast';
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const sans = Inter_Tight({
+  subsets: ['latin'],
+  variable: '--font-dvx-sans',
+  display: 'swap',
+});
+
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-dvx-serif',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: "Devverse IT Solution — Digital Engineering & Product Studio",
+  title: 'Devverse IT Solution — Technology Built Around Your Business',
   description:
-    "Devverse builds business platforms, custom software and digital products around real-world needs.",
+    'Devverse turns complex business challenges into thoughtful digital products, dependable platforms and technology that works in the real world. Part of Z Group of Companies.',
   keywords:
-    "Devverse, software engineering, business platforms, web development, digital products, ZPOS, ZEMS",
-  authors: [{ name: "Devverse IT Solution" }],
+    'Devverse, Devverse IT Solution, Z Group, Z Driver, Z Academy, Z Estate, ZPOS, ZEMS, software development, product engineering',
+  authors: [{ name: 'Devverse IT Solution' }],
+  openGraph: {
+    title: 'Devverse IT Solution — Technology Built Around Your Business',
+    description:
+      'Digital engineering and product studio. End-to-end digital solutions and the Z Group Product Family.',
+    type: 'website',
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#f2efe5',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-screen antialiased`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} scroll-smooth`}>
+      <body className={`${sans.className} min-h-screen antialiased`}>
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
