@@ -83,10 +83,32 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="dv-products brand-ink">
-          <div className="dv-shell dv-products__inner">
-            <div><p className="dv-eyebrow">PRODUCT THINKING / OUR ECOSYSTEM</p><h2 className="dv-heading">We build products<br />with a point of <em>view.</em></h2><p className="dv-body">Our product work reflects the same belief: technology should simplify operations, connect people and make better decisions possible.</p><Link href="/vision" className="dv-button dv-button--lime">Explore our vision <ArrowUpRight size={16} /></Link></div>
-            <div className="dv-product-stack"><Link href="/vision#zpos" className="dv-product-card"><span className="dv-product-card__number">01 / OPERATIONS</span><strong>ZPOS</strong><span>Point of sale and business operations</span><ArrowUpRight /></Link><Link href="/vision#zems" className="dv-product-card"><span className="dv-product-card__number">02 / ENTERPRISE</span><strong>ZEMS</strong><span>Enterprise management ecosystem</span><ArrowUpRight /></Link></div>
+        <section className="dv-group brand-light" aria-labelledby="dv-group-title">
+          <div className="dv-shell dv-group__inner">
+            <div className="dv-group__identity">
+              <p className="dv-eyebrow">PART OF A BIGGER VISION / Z GROUP OF COMPANIES</p>
+              <h2 className="dv-heading" id="dv-group-title">Built within <em>Z Group.</em><br />Engineered by Devverse.</h2>
+              <p className="dv-body">Z Group of Companies is the wider business group. Devverse IT Solution is its technology and digital product engineering company — building and evolving the platforms that serve businesses, teams and communities across the group and beyond.</p>
+              <Link href="/about" className="dv-text-link">Discover Devverse <ArrowUpRight size={16} /></Link>
+              <div className="dv-group__relationship"><span>Z GROUP OF COMPANIES</span><i /><strong>DEVVERSE IT SOLUTION</strong><small>Technology &amp; Product Engineering</small></div>
+            </div>
+            <div className="dv-group__visual"><ImmersiveVisual label="Z GROUP / DIGITAL ECOSYSTEM" /></div>
+          </div>
+        </section>
+
+        <section className="dv-products brand-ink" id="products">
+          <div className="dv-shell">
+            <div className="dv-products__intro">
+              <div><p className="dv-eyebrow">THE Z GROUP PRODUCT ECOSYSTEM</p><h2 className="dv-heading">One group. Different products.<br /><em>One engineering mindset.</em></h2></div>
+              <p className="dv-body">Devverse builds and supports a growing family of digital products. Each product has its own purpose, identity and audience — connected by a shared focus on useful technology.</p>
+            </div>
+            <div className="dv-product-grid">
+              <Link href="/contact?product=Z%20Driver" className="dv-product-card dv-product-card--featured"><span className="dv-product-card__number">01 / MOBILITY</span><strong>Z Driver</strong><span>Digital platform for driver and mobility workflows.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=Z%20Academy" className="dv-product-card"><span className="dv-product-card__number">02 / EDUCATION</span><strong>Z Academy</strong><span>A dedicated digital learning and education platform.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=Z%20Estate" className="dv-product-card"><span className="dv-product-card__number">03 / REAL ESTATE</span><strong>Z Estate</strong><span>Digital experiences and management for real estate.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=ZPOS" className="dv-product-card"><span className="dv-product-card__number">04 / RETAIL &amp; HOSPITALITY</span><strong>ZPOS</strong><span>Point-of-sale and day-to-day business operations.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
+              <Link href="/contact?product=ZEMS" className="dv-product-card"><span className="dv-product-card__number">05 / ENTERPRISE</span><strong>ZEMS</strong><span>Connected enterprise workflows and management.</span><b>Explore product <ArrowUpRight size={15} /></b></Link>
+            </div>
           </div>
         </section>
 
