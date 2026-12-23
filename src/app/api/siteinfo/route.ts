@@ -30,9 +30,28 @@ export async function GET() {
     let siteInfo = await SiteInfo.findOne();
     
     if (!siteInfo) {
-      siteInfo = await SiteInfo.create({});
+      siteInfo = await SiteInfo.create({
+        address: 'Remote',
+        emails: ['zarak.khan.swe@gmail.com'],
+        phones: ['+923101758072'],
+      });
+    } else {
+      let changed = false;
+      if (!siteInfo.address || /123 Tech Avenue|San Francisco, CA 94102/i.test(siteInfo.address)) {
+        siteInfo.address = 'Remote';
+        changed = true;
+      }
+      if (!siteInfo.emails?.length || siteInfo.emails.every((email: string) => /@devverse\.tech$/i.test(email))) {
+        siteInfo.emails = ['zarak.khan.swe@gmail.com'];
+        changed = true;
+      }
+      if (!siteInfo.phones?.length || siteInfo.phones.every((phone: string) => /555|123-4567/.test(phone))) {
+        siteInfo.phones = ['+923101758072'];
+        changed = true;
+      }
+      if (changed) await siteInfo.save();
     }
-    
+
     return NextResponse.json({ siteInfo }, { status: 200 });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to fetch site info' }, { status: 500 });
