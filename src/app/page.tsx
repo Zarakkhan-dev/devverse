@@ -83,19 +83,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="dv-group brand-light" aria-labelledby="dv-group-title">
-          <div className="dv-shell dv-group__inner">
-            <div className="dv-group__identity">
-              <p className="dv-eyebrow">PART OF A BIGGER VISION / Z GROUP OF COMPANIES</p>
-              <h2 className="dv-heading" id="dv-group-title">Built within <em>Z Group.</em><br />Engineered by Devverse.</h2>
-              <p className="dv-body">Z Group of Companies is the wider business group. Devverse IT Solution is its technology and digital product engineering company — building and evolving the platforms that serve businesses, teams and communities across the group and beyond.</p>
-              <Link href="/about" className="dv-text-link">Discover Devverse <ArrowUpRight size={16} /></Link>
-              <div className="dv-group__relationship"><span>Z GROUP OF COMPANIES</span><i /><strong>DEVVERSE IT SOLUTION</strong><small>Technology &amp; Product Engineering</small></div>
-            </div>
-            <div className="dv-group__visual"><ImmersiveVisual label="Z GROUP / DIGITAL ECOSYSTEM" /></div>
-          </div>
-        </section>
-
         <section className="dv-products brand-ink" id="products">
           <div className="dv-shell">
             <div className="dv-products__intro">
@@ -109,6 +96,19 @@ export default function Home() {
               <Link href="/contact?product=ZPOS" className="dv-product-card"><span className="dv-product-card__number">04 / RETAIL &amp; HOSPITALITY</span><strong>ZPOS</strong><span>Point-of-sale and day-to-day business operations.</span><b>Discuss product <ArrowUpRight size={15} /></b></Link>
               <Link href="/contact?product=ZEMS" className="dv-product-card"><span className="dv-product-card__number">05 / ENTERPRISE</span><strong>ZEMS</strong><span>Connected enterprise workflows and management.</span><b>Discuss product <ArrowUpRight size={15} /></b></Link>
             </div>
+          </div>
+        </section>
+
+        <section className="dv-group brand-light" aria-labelledby="dv-group-title">
+          <div className="dv-shell dv-group__inner">
+            <div className="dv-group__identity">
+              <p className="dv-eyebrow">PART OF A BIGGER VISION / Z GROUP OF COMPANIES</p>
+              <h2 className="dv-heading" id="dv-group-title">Built within <em>Z Group.</em><br />Engineered by Devverse.</h2>
+              <p className="dv-body">Z Group of Companies is the wider business group. Devverse IT Solution is its technology and digital product engineering company — building and evolving the platforms that serve businesses, teams and communities across the group and beyond.</p>
+              <Link href="/about" className="dv-text-link">Discover Devverse <ArrowUpRight size={16} /></Link>
+              <div className="dv-group__relationship"><span>Z GROUP OF COMPANIES</span><i /><strong>DEVVERSE IT SOLUTION</strong><small>Technology &amp; Product Engineering</small></div>
+            </div>
+            <div className="dv-group__visual"><ImmersiveVisual label="Z GROUP / DIGITAL ECOSYSTEM" /></div>
           </div>
         </section>
 
