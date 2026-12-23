@@ -4,9 +4,11 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 type Props = { variant?: 'hero' | 'compact'; label?: string; className?: string };
 
+const HERO_IMAGE = 'https://lh3.googleusercontent.com/aida/ALJJyrAWV4R1u1prYsdQzmTQB6Q22w8rt17KJyA13QobQutulNZnjOL6cu5oyEfa2i5cjF0PobOo2PawrGy0e4E5wGUvc1Q1Dmva01OLHjGd2cYuLX6aY-BAUGPBVuoRBKk09GnuE43eHcHRya5N5_Xn5sWLyaWOv9NCHrbk0mlzmeYiqfta_4Rkq0UKc8QBOz2O4QzL_MZy8JD3Zbf7i_sz5gzBUIhhahrJ68_rVd8bvR4CxfY';
+
 export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / DIGITAL SYSTEMS', className = '' }: Props) {
   const reduceMotion = useReducedMotion();
-  const floating = (duration: number, distance: number, delay = 0) => reduceMotion ? {} : {
+  const float = (duration: number, distance: number, delay = 0) => reduceMotion ? {} : {
     y: [0, -distance, 0],
     transition: { duration, delay, repeat: Infinity, ease: 'easeInOut' as const },
   };
@@ -23,37 +25,24 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
   }
 
   return (
-    <div className={'dv-scene dv-hero-installation ' + className} role="img" aria-label="Three-dimensional Devverse glass architecture with orbital lime accents">
-      <div className="dv-installation__ambient" />
-      <div className="dv-installation__floor-ring dv-installation__floor-ring--outer" />
-      <div className="dv-installation__floor-ring dv-installation__floor-ring--inner" />
-      <motion.div className="dv-installation__orbit dv-installation__orbit--a" animate={reduceMotion ? undefined : { rotate: 360 }} transition={{ duration: 42, repeat: Infinity, ease: 'linear' }} />
-      <motion.div className="dv-installation__orbit dv-installation__orbit--b" animate={reduceMotion ? undefined : { rotate: -360 }} transition={{ duration: 54, repeat: Infinity, ease: 'linear' }} />
-      <motion.div className="dv-installation__orb dv-installation__orb--green" animate={floating(5.4, 12)} />
-      <motion.div className="dv-installation__orb dv-installation__orb--dark" animate={floating(6.2, 9, .4)} />
-      <motion.div className="dv-installation__orb dv-installation__orb--small" animate={floating(4.8, 7, .8)} />
-      <div className="dv-installation__architecture">
-        <div className="dv-installation__glass installation-glass--back" />
-        <div className="dv-installation__pillar installation-pillar--left" />
-        <div className="dv-installation__pillar installation-pillar--right" />
-        <div className="dv-installation__glass installation-glass--side" />
-        <div className="dv-installation__glass installation-glass--front" />
-        <div className="dv-installation__brand-cube">
-          <div className="dv-installation__cube-face"><img src="/D.png" alt="Devverse D logo" /></div>
-          <span className="dv-installation__cube-caption">ENGINEERED<br />TO MOVE</span>
-        </div>
-        <div className="dv-installation__glass installation-glass--top" />
-        <div className="dv-installation__base" />
-      </div>
-      <motion.div className="dv-installation__info dv-installation__info--left" animate={floating(5.8, 8, .2)}>
-        <span>INNOVATE</span><strong>Build<br />Scale</strong><i className="dv-installation__bars"><b /><b /><b /><b /></i>
+    <div className={'dv-reference-hero-visual ' + className} aria-label="Devverse glass architecture with lime orbital rings">
+      <motion.img
+        className="dv-reference-hero-visual__image"
+        src={HERO_IMAGE}
+        alt="Transparent glass architectural cube with a black D emblem, lime orbital rings and floating green spheres"
+        initial={reduceMotion ? false : { opacity: 0, y: 14, scale: .985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: .8, ease: 'easeOut' }}
+      />
+      <motion.div className="dv-reference-hero-visual__callout dv-reference-hero-visual__callout--left" animate={float(5.8, 7, .2)}>
+        <div><span>Innovate</span><strong>Build<br />Scale</strong></div>
+        <i aria-hidden="true"><b /><b /><b /><b /></i>
       </motion.div>
-      <motion.div className="dv-installation__info dv-installation__info--right" animate={floating(6.4, 10, .5)}>
-        <i className="dv-installation__bolt">ϟ</i><span>Smart</span><strong>Digital<br />Solutions</strong>
+      <motion.div className="dv-reference-hero-visual__callout dv-reference-hero-visual__callout--right" animate={float(6.4, 8, .5)}>
+        <span className="dv-reference-hero-visual__bolt" aria-hidden="true">ϟ</span>
+        <div><span>Smart</span><strong>Digital<br />Solutions</strong></div>
       </motion.div>
-      <div className="dv-installation__index"><strong>01</strong><span>02</span><span>03</span></div>
-      <div className="dv-installation__caption">{label}</div>
-      <div className="dv-installation__micro">PRODUCT / SYSTEMS / EXPERIENCE</div>
+      <div className="dv-reference-hero-visual__index"><strong>01</strong><span>02</span><span>03</span><span>04</span></div>
     </div>
   );
 }
