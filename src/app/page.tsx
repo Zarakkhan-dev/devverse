@@ -84,7 +84,7 @@ export default function Home() {
             <motion.div className="dv-hero__copy" initial="initial" animate="visible" variants={{ initial: {}, visible: { transition: { staggerChildren: .09, delayChildren: .18 } } }}>
               <motion.p className="dv-eyebrow" variants={{ initial: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}><span className="dv-live-dot" /> DIGITAL ENGINEERING &amp; PRODUCT STUDIO</motion.p>
               <motion.h1 variants={{ initial: { opacity: 0, y: 34 }, visible: { opacity: 1, y: 0, transition: { duration: .85 } } }}>Technology built<br /><em>around your</em><br />business<span className="dv-heading-dot">.</span></motion.h1>
-              <motion.p className="dv-lead" variants={{ initial: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>{siteInfo?.description || 'We turn complex business challenges into thoughtful digital products, dependable platforms and technology that works in the real world.'}</motion.p>
+              <motion.p className="dv-lead" variants={{ initial: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>'Building exceptional digital experiences with cutting-edge technology. We transform ideas into powerful, scalable solutions that drive business growth.'</motion.p>
               <motion.div className="dv-actions" variants={{ initial: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}>
                 <Link className="dv-button dv-button--dark" href="/contact">Start a conversation <ArrowUpRight size={17} /></Link>
                 <Link className="dv-text-link" href="/portfolio">Explore our work <ArrowRight size={16} /></Link>
@@ -93,7 +93,7 @@ export default function Home() {
             </motion.div>
             <motion.div className="dv-hero__art" initial={{ opacity: 0, scale: .9, x: 30 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 1.1, delay: .22 }}>
               <ImmersiveVisual label="DEVVERSE / DIGITAL SYSTEMS" />
-              <span className="dv-hero__orbit-note dv-hero__orbit-note--top">INNOVATE / BUILD / SCALE</span>
+              <span className="dv-hero__orbit-note dv-hero__orbit-note--top">DEVVERSE / ENGINEERED TO MOVE</span>
               <span className="dv-hero__orbit-note dv-hero__orbit-note--side">01&nbsp;&nbsp; 02&nbsp;&nbsp; 03</span>
             </motion.div>
           </div>
