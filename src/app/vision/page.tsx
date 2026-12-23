@@ -1,28 +1,64 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { Quote, Target, Eye, Lightbulb, Store, Network, ArrowRight, Sparkles, CheckCircle, Zap, Users, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
-import { ParallaxSection, FloatingOrb, FloatingShape } from '@/components/ParallaxSection';
+import {
+  ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Check, CircleDollarSign,
+  ClipboardList, CreditCard, Headset, Layers3, Network, PackageCheck, Quote,
+  ShieldCheck, ShoppingBag, Sparkles, Store, Users, Workflow, Zap,
+} from 'lucide-react';
+import SiteHeader from '@/components/home/SiteHeader';
+import SiteFooter from '@/components/home/SiteFooter';
 
 const manifesto = [
-  "We believe technology should serve people — not the other way around. Every line of code, every architecture decision, every solution we build is driven by one question: does this solve a real problem?",
+  'We believe technology should serve people — not the other way around. Every line of code, every architecture decision, every solution we build is driven by one question: does this solve a real problem?',
   "At Devverse IT Solution, we exist to bridge the gap between what businesses need and what technology can deliver. We don't chase trends. We chase impact.",
-  "Our two proprietary automated systems — ZPOS and ZEMS — embody this philosophy. They are not just products. They are the operating system of our approach: identify inefficiencies, automate operations, and deliver results that scale.",
+  'Our two proprietary automated systems — ZPOS and ZEMS — embody this philosophy. They are not just products. They are the operating system of our approach: identify inefficiencies, automate operations, and deliver results that scale.',
 ];
 
-function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
+const zposFeatures = [
+  { icon: <CreditCard />, label: 'Billing', desc: 'Automated invoices, tax calculations and flexible payment methods.' },
+  { icon: <PackageCheck />, label: 'Inventory', desc: 'Live stock tracking, low-stock alerts and reorder suggestions.' },
+  { icon: <BarChart3 />, label: 'Sales analytics', desc: 'Daily, weekly and monthly insights with trend predictions.' },
+  { icon: <Users />, label: 'Customer management', desc: 'Customer profiles, purchase history and loyalty programmes.' },
+];
+
+const zemsFeatures = [
+  { icon: <Users />, label: 'HR management', desc: 'Employee records, payroll, attendance and performance.' },
+  { icon: <CircleDollarSign />, label: 'Finance & accounting', desc: 'Invoicing, expenses, profit and loss, and tax preparation.' },
+  { icon: <Network />, label: 'Supply chain', desc: 'Procurement, vendor management and logistics coordination.' },
+  { icon: <Headset />, label: 'CRM', desc: 'Customer lifecycle, sales pipeline and communication history.' },
+];
+
+const zposOperations = [
+  'Real-time billing with multi-payment support',
+  'Smart inventory with low-stock and reorder alerts',
+  'Sales analytics and trend forecasting',
+  'Customer profiles and loyalty rewards',
+  'Multi-branch management',
+  'Offline mode with automatic synchronisation',
+];
+
+const zemsOperations = [
+  'HR: payroll, attendance and performance',
+  'Finance: invoicing, expenses and P&L',
+  'Supply chain: procurement, vendors and logistics',
+  'CRM: leads, pipeline and communications',
+  'Reporting: custom dashboards and exports',
+  'Role-based access control',
+];
+
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref, { once: true, margin: '-55px' });
   return (
-    <div ref={ref}>
+    <div ref={ref} className={className}>
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7, delay, ease: [0.175, 0.885, 0.32, 1.275] }}
+        initial={{ opacity: 0, y: 24 }}
+        animate={visible ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>
@@ -30,257 +66,111 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-const zposFeatures = [
-  { icon: <Store className="w-5 h-5" />, label: 'Billing', desc: 'Automated invoice generation with tax calculations and multi-payment support.' },
-  { icon: <Zap className="w-5 h-5" />, label: 'Inventory', desc: 'Real-time stock tracking with low-stock alerts and automatic reorder suggestions.' },
-  { icon: <TrendingUp className="w-5 h-5" />, label: 'Sales Analytics', desc: 'Dashboard with daily, weekly, and monthly sales insights and trend predictions.' },
-  { icon: <Users className="w-5 h-5" />, label: 'Customer Management', desc: 'Profile tracking, purchase history, and loyalty program integration.' },
-];
+function ProductVisual({ kind }: { kind: 'zpos' | 'zems' }) {
+  const isPos = kind === 'zpos';
+  return (
+    <div className={`vision-visual vision-visual--${kind}`} aria-hidden="true">
+      <div className="vision-visual__topline"><span><i /> {isPos ? 'LIVE SALES OVERVIEW' : 'WORKSPACE OVERVIEW'}</span><span>DEMO / 01</span></div>
+      <div className="vision-visual__brand"><span className="vision-visual__symbol">{isPos ? <ShoppingBag /> : <Layers3 />}</span><div><b>{isPos ? 'ZPOS' : 'ZEMS'}</b><small>{isPos ? 'POINT OF SALES' : 'ENTERPRISE MANAGEMENT'}</small></div><span className="vision-visual__status">● SYSTEM ACTIVE</span></div>
+      <div className="vision-visual__metric"><div><small>{isPos ? 'TODAY’S REVENUE' : 'BUSINESS WORKSPACE'}</small><strong>{isPos ? '$12,480.00' : 'All systems'}<em>{isPos ? '+18.6%' : 'connected'}</em></strong></div><span className="vision-visual__metric-icon">{isPos ? <BarChart3 /> : <Workflow />}</span></div>
+      <div className="vision-visual__body">
+        <div className="vision-visual__chart"><div className="vision-visual__chart-head"><b>{isPos ? 'Sales activity' : 'Operational flow'}</b><small>{isPos ? 'THIS WEEK' : 'LIVE STATUS'}</small></div>{isPos ? <div className="vision-bars">{[34, 52, 43, 76, 58, 88, 68, 100, 74, 91, 62, 82].map((v, i) => <i key={i} style={{ height: `${v}%` }} />)}</div> : <div className="vision-flow">{['People', 'Finance', 'Operations'].map((v, i) => <span key={v}><i>{i + 1}</i><b>{v}</b><Check /></span>)}</div>}</div>
+        <div className="vision-visual__side"><small>{isPos ? 'QUICK ACTIONS' : 'MODULES'}</small>{(isPos ? ['New sale', 'Inventory', 'Customers'] : ['PeopleOps', 'FlowLedger', 'ClientOS']).map((v, i) => <span key={v}><i>{i + 1}</i>{v}<ArrowUpRight /></span>)}</div>
+      </div>
+      <div className="vision-visual__foot"><span>DEVVERSE PRODUCT ECOSYSTEM</span><span>{isPos ? 'RETAIL · MARTS · RESTAURANTS' : 'PEOPLE · FINANCE · WORKFLOWS'}</span></div>
+    </div>
+  );
+}
 
-const zemsFeatures = [
-  { icon: <Users className="w-5 h-5" />, label: 'HR Management', desc: 'Employee records, payroll, attendance, and performance tracking in one place.' },
-  { icon: <TrendingUp className="w-5 h-5" />, label: 'Finance & Accounting', desc: 'Automated invoicing, expense tracking, P&L statements, and tax preparation.' },
-  { icon: <Network className="w-5 h-5" />, label: 'Supply Chain', desc: 'End-to-end procurement, vendor management, and logistics coordination.' },
-  { icon: <Target className="w-5 h-5" />, label: 'CRM', desc: 'Full customer lifecycle management with pipeline tracking and communication logs.' },
-];
+function ProductSection({
+  kind, number, title, subtitle, description, detail, features, operations, reverse = false,
+}: {
+  kind: 'zpos' | 'zems'; number: string; title: string; subtitle: string; description: string;
+  detail: string; features: typeof zposFeatures; operations: string[]; reverse?: boolean;
+}) {
+  return (
+    <section className={`vision-product vision-product--${kind}`} id={kind} aria-labelledby={`${kind}-title`}>
+      <div className="dvx-wrap">
+        <div className={`vision-product__grid${reverse ? ' is-reversed' : ''}`}>
+          <Reveal className="vision-product__copy">
+            <p className="dvx-eyebrow"><span>{number}</span> / PRODUCT SYSTEM</p>
+            <h2 id={`${kind}-title`}>{title}<i>.</i></h2>
+            <p className="vision-product__subtitle">{subtitle}</p>
+            <p className="vision-product__description">{description}</p>
+            <p className="vision-product__detail">{detail}</p>
+            <div className="vision-feature-grid">
+              {features.map((feature) => <article key={feature.label}><span>{feature.icon}</span><div><h3>{feature.label}</h3><p>{feature.desc}</p></div></article>)}
+            </div>
+          </Reveal>
+          <Reveal delay={0.12} className="vision-product__art"><ProductVisual kind={kind} /></Reveal>
+        </div>
+        <Reveal className="vision-operations">
+          <div><p className="dvx-eyebrow">BUILT FOR THE WAY BUSINESS WORKS</p><h3>{kind === 'zpos' ? 'Automated sales operations' : 'Unified business operations'}</h3></div>
+          <ul>{operations.map((item) => <li key={item}><Check />{item}</li>)}</ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
 export default function Vision() {
   return (
-    <>
-      <Navbar />
-      <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-[var(--bg-primary)]">
-          <FloatingOrb className="top-[15%] left-[10%] w-[30rem] h-[30rem] bg-[var(--accent)]/5" delay={0} speed={10} />
-          <FloatingOrb className="bottom-[15%] right-[8%] w-[24rem] h-[24rem] bg-blue-500/5" delay={3} speed={12} />
-          <FloatingShape className="top-[30%] right-[20%] w-16 h-16 border border-[var(--accent)]/20 rounded-full" delay={1} />
-          <FloatingShape className="bottom-[30%] left-[15%] w-12 h-12 border border-blue-500/20 rotate-45" delay={2} />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-primary)]/40 to-[var(--bg-primary)]" />
+    <div className="dvx vision-page">
+      <SiteHeader />
+      <main>
+        <section className="vision-hero" aria-labelledby="vision-title">
+          <div className="vision-hero__ambient" aria-hidden="true"><i /><i /><i /></div>
+          <div className="dvx-wrap vision-hero__inner">
+            <div className="vision-hero__copy">
+              <Reveal><p className="dvx-eyebrow"><span className="dvx-live-dot" /> OUR VISION / THE DEVVERSE APPROACH</p></Reveal>
+              <Reveal delay={0.08}><h1 id="vision-title">Technology with <em>purpose.</em><br />Built for <em>progress.</em></h1></Reveal>
+              <Reveal delay={0.16}><p className="vision-hero__lead">Technology that works as hard as you do. That's the Devverse promise.</p></Reveal>
+              <Reveal delay={0.22}><a href="#our-belief" className="dvx-textlink">Explore our vision <ArrowDownRight size={16} /></a></Reveal>
+            </div>
+            <Reveal delay={0.12} className="vision-hero__art">
+              <div className="vision-hero__orbit vision-hero__orbit--one" />
+              <div className="vision-hero__orbit vision-hero__orbit--two" />
+              <div className="vision-hero__core"><span>DV</span><i /><small>IDEAS INTO<br />IMPACT</small></div>
+              <div className="vision-hero__float vision-hero__float--one"><Zap /><span>Purposeful<br />technology</span></div>
+              <div className="vision-hero__float vision-hero__float--two"><Workflow /><span>Connected<br />operations</span></div>
+              <div className="vision-hero__art-note">STRATEGY / ENGINEERING / IMPACT</div>
+            </Reveal>
+          </div>
+          <div className="dvx-wrap vision-hero__bottom"><span>01 — OUR BELIEF</span><span>DESIGNED AROUND REAL BUSINESS NEEDS</span></div>
+        </section>
 
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="badge-accent mb-8 inline-flex"
-            >
-              <Eye className="w-4 h-4" />
-              Our Vision
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-6xl md:text-8xl lg:text-9xl font-bold leading-[1.05] mb-6"
-            >
-              <span className="text-[var(--text-primary)]">The</span>{' '}
-              <span className="gradient-text">Vision</span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg md:text-xl text-[var(--text-secondary)] max-w-3xl mx-auto leading-relaxed"
-            >
-              Technology that works as hard as you do. That's the Devverse promise.
-            </motion.p>
+        <section className="vision-belief" id="our-belief">
+          <div className="dvx-wrap">
+            <div className="vision-belief__head"><Reveal><p className="dvx-eyebrow">THE THINKING BEHIND THE WORK</p><h2>Technology should move <em>people forward.</em></h2></Reveal></div>
+            <div className="vision-belief__content">
+              <div className="vision-belief__index"><span>OUR<br />MANIFESTO</span><i /><b>01—03</b></div>
+              <div className="vision-belief__statements">{manifesto.map((text, i) => <Reveal key={text} delay={i * 0.08}><article><span>0{i + 1}</span><p>{text}</p></article></Reveal>)}</div>
+            </div>
+            <Reveal className="vision-founder">
+              <div className="vision-founder__mark"><Quote /></div>
+              <div className="vision-founder__quote"><p>“We don't build software for the sake of building. We build it to transform how businesses operate. ZPOS and ZEMS are the engines of that transformation.”</p><div className="vision-founder__person"><span>ZK</span><div><b>Zarak Khan</b><small>CEO &amp; Founder, Devverse IT Solution</small></div></div></div>
+              <div className="vision-founder__aside"><span>FOUNDER’S NOTE</span><b>Built with intent.<br /><em>Driven by impact.</em></b></div>
+            </Reveal>
           </div>
         </section>
 
-        {/* Manifesto */}
-        <ParallaxSection speed={0.08} offset={30}>
-          <section className="py-24 md:py-32 relative">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="space-y-10">
-                {manifesto.map((text, i) => (
-                  <FadeUp key={i} delay={i * 0.12}>
-                    <p className="text-xl md:text-2xl lg:text-3xl text-[var(--text-primary)] leading-relaxed font-light">
-                      {text}
-                    </p>
-                  </FadeUp>
-                ))}
-              </div>
+        <ProductSection kind="zpos" number="SYSTEM 01" title="ZPOS" subtitle="Z Point of Sales" description="An automated point-of-sale system purpose-built for mart, restaurant, and vendor businesses. ZPOS handles the complete sales lifecycle — from billing and inventory to customer management and analytics — in real time, without manual intervention." detail="Designed for high-volume retail environments, ZPOS eliminates checkout bottlenecks, prevents stockouts, and gives business owners full visibility into their operations from any device." features={zposFeatures} operations={zposOperations} />
 
-              <FadeUp delay={0.4}>
-                <div className="mt-16 p-8 md:p-10 rounded-2xl border border-[var(--border)] bg-[var(--bg-glass)] text-center">
-                  <Quote className="w-10 h-10 text-[var(--accent)]/30 mx-auto mb-4" />
-                  <p className="text-lg md:text-xl text-[var(--text-secondary)] italic mb-6 max-w-2xl mx-auto">
-                    &ldquo;We don't build software for the sake of building. We build it to transform how businesses operate. ZPOS and ZEMS are the engines of that transformation.&rdquo;
-                  </p>
-                  <div className="flex items-center justify-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] flex items-center justify-center text-base font-bold text-white shadow-lg shadow-[var(--accent-glow)]">
-                      ZK
-                    </div>
-                    <div className="text-left">
-                      <p className="font-bold text-[var(--text-primary)]">Zarak Khan</p>
-                      <p className="text-sm text-[var(--text-muted)]">CEO &amp; Founder, Devverse IT Solution</p>
-                    </div>
-                  </div>
-                </div>
-              </FadeUp>
-            </div>
-          </section>
-        </ParallaxSection>
+        <ProductSection kind="zems" number="SYSTEM 02" title="ZEMS" subtitle="Z Enterprise Management System" description="A comprehensive automated platform that runs every aspect of business operations — from HR and finance to supply chain and customer relationships. ZEMS unifies all workflows into a single intelligent system, eliminating silos and driving efficiency across the organization." detail="Built for growing businesses, ZEMS scales with you. Start with the modules you need and expand as your operations grow — all within one cohesive platform." features={zemsFeatures} operations={zemsOperations} reverse />
 
-        {/* ZPOS */}
-        <section className="py-24 md:py-32 relative overflow-hidden bg-[var(--bg-secondary)]/50 border-y border-[var(--border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              <FadeUp>
-                <div>
-                  <span className="badge-accent mb-4 inline-flex bg-amber-500/10 text-amber-500 border-amber-500/20">System 01</span>
-                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-2">ZPOS</h2>
-                  <p className="text-lg text-[var(--accent)] font-semibold mb-6">Z Point of Sales</p>
-                  <p className="text-[var(--text-secondary)] leading-relaxed mb-8">
-                    An <strong>automated point-of-sale system</strong> purpose-built for mart, restaurant, and vendor businesses. 
-                    ZPOS handles the complete sales lifecycle — from billing and inventory to customer management and analytics — in real time, without manual intervention.
-                  </p>
-                  <p className="text-[var(--text-muted)] text-sm mb-8">
-                    Designed for high-volume retail environments, ZPOS eliminates checkout bottlenecks, prevents stockouts, and gives business owners full visibility into their operations from any device.
-                  </p>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {zposFeatures.map((f, i) => (
-                      <div key={i} className="flex gap-3 p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border)]">
-                        <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center">
-                          {f.icon}
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-[var(--text-primary)]">{f.label}</p>
-                          <p className="text-xs text-[var(--text-muted)]">{f.desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </FadeUp>
-              <FadeUp delay={0.15}>
-                <div className="relative">
-                  <FloatingOrb className="top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-72 h-72 bg-amber-500/8" delay={1} speed={10} />
-                  <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent p-8 md:p-12 border border-amber-500/10">
-                    <Store className="w-20 h-20 text-amber-500/30 mb-6" />
-                    <h3 className="text-2xl font-bold text-[var(--text-primary)] mb-4">Automated Sales Operations</h3>
-                    <ul className="space-y-3">
-                      {[
-                        'Real-time billing with multi-payment support',
-                        'Smart inventory with auto-reorder alerts',
-                        'Sales analytics & trend forecasting',
-                        'Customer profiles & loyalty rewards',
-                        'Multi-branch management',
-                        'Offline mode with auto-sync',
-                      ].map((item, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm text-[var(--text-secondary)]">
-                          <CheckCircle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </FadeUp>
-            </div>
-          </div>
-        </section>
-
-        {/* ZEMS */}
-        <ParallaxSection speed={-0.08} offset={25}>
-          <section className="py-24 md:py-32 relative">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                <FadeUp>
-                  <div className="relative lg:order-2">
-                    <FloatingOrb className="top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-72 h-72 bg-sky-500/8" delay={1} speed={10} />
-                    <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-sky-500/10 via-sky-500/5 to-transparent p-8 md:p-12 border border-sky-500/10">
-                      <Network className="w-20 h-20 text-[var(--accent)]/30 mb-6" />
-                      <h3 className="text-2xl font-bold text-[var(--text-primary)] mb-4">Unified Business Operations</h3>
-                      <ul className="space-y-3">
-                        {[
-                          'HR: payroll, attendance, performance',
-                          'Finance: invoicing, expenses, P&L',
-                          'Supply chain: procurement, vendors, logistics',
-                          'CRM: leads, pipeline, communications',
-                          'Reporting: custom dashboards & exports',
-                          'Role-based access control',
-                        ].map((item, i) => (
-                          <li key={i} className="flex items-start gap-3 text-sm text-[var(--text-secondary)]">
-                            <CheckCircle className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </FadeUp>
-                <FadeUp delay={0.15}>
-                  <div className="lg:order-1">
-                    <span className="badge-accent mb-4 inline-flex">System 02</span>
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-2">ZEMS</h2>
-                    <p className="text-lg text-[var(--accent)] font-semibold mb-6">Z Enterprise Management System</p>
-                    <p className="text-[var(--text-secondary)] leading-relaxed mb-8">
-                      A <strong>comprehensive automated platform</strong> that runs every aspect of business operations — from HR and finance to supply chain and customer relationships. 
-                      ZEMS unifies all workflows into a single intelligent system, eliminating silos and driving efficiency across the organization.
-                    </p>
-                    <p className="text-[var(--text-muted)] text-sm mb-8">
-                      Built for growing businesses, ZEMS scales with you. Start with the modules you need and expand as your operations grow — all within one cohesive platform.
-                    </p>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {zemsFeatures.map((f, i) => (
-                        <div key={i} className="flex gap-3 p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border)]">
-                          <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-sky-500/10 text-[var(--accent)] flex items-center justify-center">
-                            {f.icon}
-                          </div>
-                          <div>
-                            <p className="text-sm font-semibold text-[var(--text-primary)]">{f.label}</p>
-                            <p className="text-xs text-[var(--text-muted)]">{f.desc}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </FadeUp>
-              </div>
-            </div>
-          </section>
-        </ParallaxSection>
-
-        {/* Integration section */}
-        <section className="py-24 md:py-28 relative overflow-hidden bg-[var(--bg-primary)] border-y border-[var(--border)]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <FadeUp>
-              <span className="badge-accent mb-4 inline-flex">
-                <Zap className="w-4 h-4" />
-                Unified Ecosystem
-              </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-primary)] mb-6">
-                Two Systems. One <span className="gradient-text">Ecosystem</span>.
-              </h2>
-              <p className="text-lg text-[var(--text-secondary)] max-w-3xl mx-auto leading-relaxed mb-12">
-                ZPOS and ZEMS are designed to work together or independently. A retail business might use ZPOS for the storefront and ZEMS for back-office operations — seamlessly integrated, fully automated. The result? A business that runs itself.
-              </p>
-            </FadeUp>
-
-            <FadeUp delay={0.2}>
-              <div className="flex flex-wrap justify-center gap-3 mb-12">
-                <div className="tech-badge bg-amber-500/5 border-amber-500/20">
-                  <span className="badge-dot bg-amber-500" />
-                  <span className="font-bold">ZPOS</span>
-                  <span className="text-[var(--text-muted)] font-normal hidden sm:inline">— Point of Sales</span>
-                </div>
-                <div className="tech-badge bg-sky-500/5 border-sky-500/20">
-                  <span className="badge-dot bg-[var(--accent)]" />
-                  <span className="font-bold">ZEMS</span>
-                  <span className="text-[var(--text-muted)] font-normal hidden sm:inline">— Enterprise Management</span>
-                </div>
-              </div>
-
-              <Link href="/contact" className="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
-                Discuss Your Project
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </FadeUp>
+        <section className="vision-ecosystem">
+          <div className="dvx-wrap">
+            <Reveal><p className="dvx-eyebrow"><span className="dvx-live-dot" /> ONE CONNECTED APPROACH</p><h2>Two systems.<br /><em>One ecosystem.</em></h2><p className="vision-ecosystem__lead">ZPOS and ZEMS are designed to work together or independently. A retail business might use ZPOS for the storefront and ZEMS for back-office operations — seamlessly integrated, fully automated. The result? A business that runs itself.</p></Reveal>
+            <Reveal delay={0.12} className="vision-ecosystem__diagram">
+              <div className="vision-ecosystem__node"><ShoppingBag /><b>ZPOS</b><small>SALES & RETAIL</small></div>
+              <div className="vision-ecosystem__connection"><i /><span>CONNECTED WORKFLOWS</span><i /></div>
+              <div className="vision-ecosystem__node"><Layers3 /><b>ZEMS</b><small>BUSINESS OPERATIONS</small></div>
+            </Reveal>
+            <Reveal delay={0.18} className="vision-ecosystem__cta"><div><span>HAVE A BUSINESS CHALLENGE?</span><h3>Let’s build a better way forward.</h3></div><Link href="/contact" className="dvx-btn dvx-btn--lime">Discuss your project <ArrowUpRight size={16} /></Link></Reveal>
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </div>
   );
 }
