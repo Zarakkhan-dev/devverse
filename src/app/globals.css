@@ -691,3 +691,82 @@
 .dv-homepage .dv-hero{padding:104px 0 66px;min-height:0}.dv-homepage .dv-hero__inner{width:calc(100% - 42px);grid-template-columns:1fr;gap:12px;min-height:0}.dv-homepage .dv-hero__copy{padding:0}.dv-homepage .dv-hero .dv-eyebrow{font-size:7px;margin-bottom:18px}.dv-homepage .dv-hero h1{font-size:clamp(53px,13.6vw,78px);line-height:.91}.dv-homepage .dv-hero h1 em{white-space:normal}.dv-homepage .dv-hero .dv-lead{font-size:12px;line-height:1.65;margin:18px 0}.dv-homepage .dv-hero .dv-actions{gap:16px;flex-wrap:wrap}.dv-homepage .dv-hero .dv-button--dark{min-height:40px;padding:0 13px;font-size:9px}.dv-homepage .dv-hero .dv-text-link{font-size:9px}.dv-homepage .dv-hero__meta{margin-top:27px;gap:13px;font-size:6px}.dv-homepage .dv-hero__art{margin:0 -6%}.dv-homepage .dv-hero__art .dv-scene{height:345px;overflow:hidden}.dv-homepage .dv-scene__assembly{transform:scale(.72)}.dv-homepage .dv-scene__data-panel{transform:scale(.7)!important}.dv-homepage .dv-scene__data-panel--left{left:-31px}.dv-homepage .dv-scene__data-panel--right{right:-31px}.dv-homepage .dv-hero__orbit-note--top{top:5%;left:8%;font-size:6px}.dv-homepage .dv-hero__orbit-note--side{right:5%;top:17%;font-size:6px}.dv-homepage .dv-hero__bottom{width:calc(100% - 42px);bottom:14px;font-size:6px}.dv-homepage .dv-hero__bottom>span:nth-child(2){width:24px}.dv-homepage .dv-hero:before{bottom:-28%;height:45%}.dv-homepage .dv-hero:after{bottom:-39%;width:120vw;box-shadow:0 0 0 15px #c9d2b31b,0 0 0 35px #c9d2b310}
 }
 @media(prefers-reduced-motion:reduce){.dv-homepage .dv-scene__platform,.dv-homepage .dv-scene__floor-reflection{transition:none}}
+
+
+/* Mockup-faithful right-side hero artwork: translucent product architecture */
+.dv-homepage .dv-hero__art{min-height:520px;margin:0 -2.5% 0 -5%;display:flex;align-items:center;justify-content:center}
+.dv-homepage .dv-hero__art .dv-hero-installation{
+ position:relative;width:100%;max-width:760px;height:520px;min-height:520px;
+ overflow:visible;isolation:isolate;perspective:1200px;transform-style:preserve-3d;
+ background:transparent
+}
+.dv-installation__ambient{position:absolute;inset:8% 5% 5%;z-index:-3;border-radius:50%;background:radial-gradient(ellipse at 51% 55%,#c6d5a17a 0%,#dfe6ce4a 37%,transparent 70%);filter:blur(23px)}
+.dv-installation__floor-ring{position:absolute;left:50%;top:78%;width:88%;height:23%;border:1px solid #9daa8290;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 18px #dce7c7aa,inset 0 0 15px #ffffffa8}
+.dv-installation__floor-ring--inner{top:77%;width:66%;height:17%;border-color:#c0c9ad;background:linear-gradient(180deg,#ffffff70,#dfe5d144);box-shadow:0 12px 28px #8e9b742b,inset 0 0 18px #ffffffa8}
+.dv-installation__orbit{position:absolute;z-index:1;left:50%;top:48%;width:91%;height:42%;border:2px solid #a9cb5b9c;border-radius:50%;transform:translate(-50%,-50%) rotate(-17deg) rotateX(61deg);box-shadow:0 0 13px #c8f16938,inset 0 0 12px #c8f16920;pointer-events:none}
+.dv-installation__orbit--b{width:104%;height:35%;border-width:1px;border-color:#b5c69a;transform:translate(-50%,-50%) rotate(24deg) rotateX(65deg)}
+.dv-installation__orb{position:absolute;z-index:5;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f7f9ec 0%,#c8f169 25%,#7c9a37 68%,#4b602b 100%);box-shadow:inset -5px -7px 12px #273a263c,0 13px 18px #53613b35}
+.dv-installation__orb--green{width:38px;height:38px;right:8%;top:49%}
+.dv-installation__orb--dark{width:21px;height:21px;left:11%;top:67%;background:radial-gradient(circle at 30% 25%,#fff 0%,#8a9480 20%,#30382d 75%);box-shadow:0 7px 12px #3338}
+.dv-installation__orb--small{width:14px;height:14px;left:23%;top:24%;background:radial-gradient(circle at 30% 25%,#f8fbe9,#94a76a 62%,#596b40)}
+.dv-installation__architecture{position:absolute;z-index:3;left:50%;top:48%;width:55%;height:72%;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.dv-installation__glass{position:absolute;display:block;border:1px solid #aab29b9c;background:linear-gradient(135deg,#ffffff8a,#edf1e544 40%,#cdd6bf30 100%);box-shadow:inset 0 0 25px #ffffffa3,0 14px 26px #65724b18;backdrop-filter:blur(3px)}
+.installation-glass--back{inset:8% 7% 8% 12%;transform:translateZ(-62px) rotateY(-10deg) rotateZ(3deg);border-color:#9da98d}
+.installation-glass--side{width:28%;height:80%;right:1%;top:10%;transform:translateZ(45px) rotateY(-30deg) skewY(-3deg);background:linear-gradient(90deg,#ffffff72,#b9c7a74d);border-left:2px solid #fff}
+.installation-glass--front{inset:17% 14% 12% 17%;transform:translateZ(68px) rotateY(5deg) rotateZ(-2deg);background:linear-gradient(145deg,#ffffff62,#dfe6d566 55%,#ffffff30);border:1px solid #faffedc9;box-shadow:inset 0 0 35px #fff9,0 22px 45px #45503b25}
+.installation-glass--top{width:72%;height:17%;left:14%;top:4%;transform:translateZ(15px) rotateX(64deg) rotateZ(-2deg);background:linear-gradient(90deg,#ffffff8c,#dce5cf65);border-color:#fff}
+.dv-installation__pillar{position:absolute;z-index:2;top:0;height:92%;width:12%;background:linear-gradient(90deg,#aeb7a4a8,#ffffffbd 24%,#c6cebb88 60%,#ffffff80);border:1px solid #fff9;box-shadow:inset 0 0 15px #fff9,8px 0 18px #5a68421a;transform:translateZ(92px) skewY(-5deg)}
+.installation-pillar--left{left:10%;height:80%;top:12%}
+.installation-pillar--right{right:5%;height:94%;top:0;width:10%;transform:translateZ(-35px) skewY(5deg);background:linear-gradient(90deg,#aeb8a2a8,#ffffffb8 30%,#b8c4aa7a)}
+.dv-installation__brand-cube{position:absolute;z-index:5;left:50%;top:47%;width:43%;height:44%;transform:translate(-50%,-50%) translateZ(125px) rotateY(-9deg) rotateZ(-7deg);filter:drop-shadow(18px 24px 20px #1c251d35);transform-style:preserve-3d}
+.dv-installation__cube-face{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#242c22 0%,#111711 70%,#30392b 100%);border:1px solid #d8e2c4;box-shadow:inset 0 0 0 1px #ffffff21,inset 0 0 35px #c8f16913}
+.dv-installation__cube-face:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ffffff1b,transparent 35%,transparent 72%,#c8f16912);pointer-events:none}
+.dv-installation__cube-face img{width:64%;height:64%;object-fit:contain;filter:brightness(0) invert(1);position:relative;z-index:1}
+.dv-installation__cube-caption{position:absolute;top:calc(100% + 13px);left:50%;transform:translateX(-50%);font-size:7px;line-height:1.4;font-weight:800;letter-spacing:.19em;text-align:center;color:#444b3d;white-space:nowrap}
+.dv-installation__base{position:absolute;z-index:1;left:50%;top:82%;width:106%;height:17%;transform:translate(-50%,-50%) rotateX(68deg) translateZ(-50px);border:1px solid #a7b294;background:linear-gradient(180deg,#ffffffb8,#d5ddca54);border-radius:50%;box-shadow:0 15px 30px #59654824,inset 0 0 20px #fff}
+.dv-installation__info{position:absolute;z-index:8;width:26%;min-height:105px;padding:14px 15px;border:1px solid #c2c8b8;background:linear-gradient(145deg,#fffef3ed,#f2f1e5df);box-shadow:0 14px 25px #4c573b20,inset 0 0 16px #fff;backdrop-filter:blur(12px);color:#171916;display:flex;flex-direction:column;justify-content:center}
+.dv-installation__info--left{left:4%;top:36%;transform:rotate(-3deg)}
+.dv-installation__info--right{right:1%;top:43%;width:27%;padding-left:43px;transform:rotate(-2deg)}
+.dv-installation__info>span{font-size:8px;line-height:1.4;font-weight:750;letter-spacing:.05em}
+.dv-installation__info>strong{font-size:17px;line-height:1.08;letter-spacing:-.045em;font-weight:750;margin-top:3px}
+.dv-installation__bars{position:absolute;right:13px;bottom:17px;height:31px;display:flex;align-items:end;gap:3px}
+.dv-installation__bars b{display:block;width:4px;background:#9ab84d;border-radius:1px}
+.dv-installation__bars b:nth-child(1){height:10px}.dv-installation__bars b:nth-child(2){height:17px}.dv-installation__bars b:nth-child(3){height:24px}.dv-installation__bars b:nth-child(4){height:30px}
+.dv-installation__bolt{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:32px;line-height:1;color:#8ba83e;font-style:normal}
+.dv-installation__index{position:absolute;z-index:9;right:1%;top:28%;display:flex;flex-direction:column;gap:7px;color:#888d7f;font-size:8px;letter-spacing:.12em}
+.dv-installation__index strong{font-size:20px;color:#171916}
+.dv-installation__caption,.dv-installation__micro{position:absolute;z-index:9;bottom:6%;left:4%;font-size:7px;letter-spacing:.17em;color:#73796b}
+.dv-installation__micro{left:auto;right:4%;bottom:6%;font-size:6px}
+.dv-hero-installation--compact{height:340px;min-height:0;max-width:420px}
+.dv-hero-installation--compact .dv-installation__tower{position:absolute;left:50%;top:45%;width:100px;height:130px;transform:translate(-50%,-50%);background:#171916;display:grid;place-items:center}
+.dv-hero-installation--compact .dv-installation__tower img{width:70%;filter:brightness(0) invert(1)}
+.dv-hero-installation--compact .dv-installation__plinth{position:absolute;left:50%;top:80%;width:85%;height:20%;transform:translateX(-50%);border:1px solid #a9b88b;border-radius:50%;background:#fff8}
+@media(max-width:1000px){
+ .dv-homepage .dv-hero__art{min-height:440px;margin:0 -2%}
+ .dv-homepage .dv-hero__art .dv-hero-installation{height:440px;min-height:440px}
+ .dv-installation__architecture{width:60%;height:72%}
+ .dv-installation__info{width:27%;min-height:90px;padding:11px}
+ .dv-installation__info>strong{font-size:15px}
+}
+@media(max-width:760px){
+ .dv-homepage .dv-hero__art{min-height:330px;margin:0 -7%}
+ .dv-homepage .dv-hero__art .dv-hero-installation{height:330px;min-height:330px;overflow:hidden}
+ .dv-installation__architecture{width:63%;height:78%;top:47%}
+ .dv-installation__brand-cube{width:44%;height:39%;transform:translate(-50%,-50%) translateZ(85px) rotateY(-9deg) rotateZ(-7deg)}
+ .dv-installation__info{min-height:76px;width:31%;padding:8px}
+ .dv-installation__info--left{left:0;top:37%}
+ .dv-installation__info--right{right:0;top:47%;width:32%;padding-left:28px}
+ .dv-installation__info>span{font-size:6px}
+ .dv-installation__info>strong{font-size:12px}
+ .dv-installation__bolt{left:8px;font-size:23px}
+ .dv-installation__bars{right:7px;bottom:9px;transform:scale(.7);transform-origin:bottom right}
+ .dv-installation__orb--green{width:25px;height:25px;right:5%;top:26%}
+ .dv-installation__orb--dark{width:14px;height:14px;left:5%;top:70%}
+ .dv-installation__orb--small{width:10px;height:10px;left:25%;top:12%}
+ .dv-installation__floor-ring{width:105%;top:78%}
+ .dv-installation__index{right:2%;top:14%;font-size:6px}
+ .dv-installation__index strong{font-size:15px}
+ .dv-installation__caption{left:7%;bottom:4%;font-size:5px}
+ .dv-installation__micro{right:7%;bottom:4%;font-size:5px}
+ .dv-installation__cube-caption{font-size:5px;top:calc(100% + 7px)}
+}
