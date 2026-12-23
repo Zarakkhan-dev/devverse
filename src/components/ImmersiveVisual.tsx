@@ -46,7 +46,7 @@ export default function ImmersiveVisual({ variant = 'hero', label = 'DEVVERSE / 
         <div className="dv-scene__frame dv-scene__frame--back" />
         <div className="dv-scene__frame dv-scene__frame--middle" />
         <div className="dv-scene__core">
-          <span className="dv-scene__core-mark">D</span>
+          <span className="dv-scene__core-mark"><img src="/D.png" alt="Devverse" /></span>
           <span className="dv-scene__core-line" />
           <span className="dv-scene__core-caption">ENGINEERED<br />TO MOVE</span>
         </div>
