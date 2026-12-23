@@ -447,3 +447,93 @@
  .dv-nav__links{display:none}
  .dv-product-grid .dv-product-card.dv-product-card--visual{height:154px;padding-top:94px}
 }
+
+
+/* Reference-matched Devverse navigation */
+.dv-nav.dv-nav--reference{
+  position:fixed;inset:0 0 auto;height:54px;min-height:54px;
+  padding:0;background:rgba(244,242,233,.96);border:0;
+  color:#171916;backdrop-filter:none;box-shadow:none;
+  z-index:120;transition:height .25s,background .25s,box-shadow .25s;
+}
+.dv-nav.dv-nav--reference.dv-nav--scrolled{
+  height:54px;background:rgba(244,242,233,.97);
+  border:0;box-shadow:0 5px 20px rgba(25,27,20,.055);
+  backdrop-filter:blur(14px);
+}
+.dv-nav .dv-nav__inner.dv-nav__inner--reference{
+  position:relative;width:min(1320px,calc(100% - 9.2vw));height:100%;
+  margin:0 auto;padding:0;display:flex;align-items:center;
+  justify-content:space-between;gap:0;
+}
+.dv-nav .dv-brand.dv-brand--reference{display:flex;align-items:center;gap:8px;min-width:150px}
+.dv-nav .dv-brand--reference .dv-brand__symbol{
+  font-size:29px;line-height:.9;font-weight:950;letter-spacing:-.14em;color:#171916
+}
+.dv-nav .dv-brand--reference .dv-brand__symbol span{color:#a9d94e}
+.dv-nav .dv-brand--reference .dv-brand__name{
+  display:flex;flex-direction:column;gap:2px;font-size:10px;
+  line-height:1.05;font-weight:850;letter-spacing:.15em;color:#171916
+}
+.dv-nav .dv-brand--reference .dv-brand__name small{
+  font-size:7px;line-height:1.1;letter-spacing:.23em;color:#74766e
+}
+.dv-nav .dv-nav__links.dv-nav__links--reference{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;gap:clamp(17px,2.35vw,31px);
+  white-space:nowrap;margin:0;padding:0
+}
+.dv-nav .dv-nav__links--reference a{
+  position:relative;color:#4f514a;font-size:9px;line-height:1;
+  font-weight:650;letter-spacing:-.01em;transition:color .2s
+}
+.dv-nav .dv-nav__links--reference a:hover,
+.dv-nav .dv-nav__links--reference a.is-active{color:#171916}
+.dv-nav .dv-nav__links--reference a.is-active:after{
+  content:none
+}
+.dv-nav .dv-nav__actions{display:flex;align-items:center;justify-content:flex-end;gap:11px;margin-left:auto}
+.dv-nav .dv-nav__cta.dv-nav__cta--reference{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:31px;padding:0 14px;border:0;border-radius:999px;
+  background:#171916;color:#f8f7f0;font-size:9px;font-weight:700;
+  letter-spacing:-.01em;white-space:nowrap;box-shadow:none
+}
+.dv-nav .dv-nav__cta--reference:hover{transform:translateY(-1px);background:#30342b}
+.dv-nav .dv-nav__toggle.dv-nav__toggle--reference{
+  display:grid;place-items:center;width:27px;height:27px;min-width:27px;
+  padding:0;border:1px solid #999b90;border-radius:50%;
+  background:transparent;color:#171916;box-shadow:none;transition:background .2s,border-color .2s
+}
+.dv-nav .dv-nav__toggle--reference:hover{background:#e8e7dc;border-color:#65695d}
+.dv-mobile-menu.dv-mobile-menu--reference{
+  position:fixed;z-index:119;top:54px;left:0;right:0;
+  width:100%;padding:15px max(4.6vw,20px) 22px;
+  background:#f4f2e9;color:#171916;border:0;border-top:1px solid #deddd3;
+  box-shadow:0 18px 35px rgba(23,25,22,.1)
+}
+.dv-mobile-menu--reference>div>a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid #deddd3;font-size:14px;color:#363930
+}
+.dv-mobile-menu--reference>div>a.is-active{color:#171916;font-weight:750}
+.dv-mobile-menu--reference .dv-mobile-menu__cta{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 15px;margin-top:15px;border-radius:999px;
+  background:#171916;color:#f4f2e9;font-size:10px;font-weight:700
+}
+@media(max-width:760px){
+  .dv-nav.dv-nav--reference,.dv-nav.dv-nav--reference.dv-nav--scrolled{height:58px;min-height:58px}
+  .dv-nav .dv-nav__inner.dv-nav__inner--reference{width:calc(100% - 38px)}
+  .dv-nav .dv-brand.dv-brand--reference{min-width:0}
+  .dv-nav .dv-brand--reference .dv-brand__symbol{font-size:27px}
+  .dv-nav .dv-nav__links.dv-nav__links--reference{display:none}
+  .dv-nav .dv-nav__actions{gap:9px}
+  .dv-nav .dv-nav__cta.dv-nav__cta--reference{height:30px;padding:0 12px;font-size:8px}
+  .dv-nav .dv-nav__toggle.dv-nav__toggle--reference{width:29px;height:29px;min-width:29px}
+  .dv-mobile-menu.dv-mobile-menu--reference{top:58px}
+}
+@media(max-width:380px){
+  .dv-nav .dv-nav__cta.dv-nav__cta--reference{padding:0 9px}
+  .dv-nav .dv-nav__actions{gap:7px}
+}
