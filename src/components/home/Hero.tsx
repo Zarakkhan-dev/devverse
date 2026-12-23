@@ -5,9 +5,9 @@ export default function Hero() {
   return (
     <section className="dvx-hero" id="top" aria-labelledby="dvx-hero-title">
       <div className="dvx-hero__decor" aria-hidden="true">
-        <span className="dvx-ring dvx-ring--lime dvx-hero__ring-tl" />
-        <span className="dvx-ring dvx-ring--chrome dvx-hero__ring-bl" />
-        <span className="dvx-ring dvx-ring--chrome dvx-hero__ring-br" />
+        <span className="dvx-ring dvx-ring--lime dvx-hero__ring-tl" data-dvx-parallax="0.45" data-dvx-parallax-max="32" />
+        <span className="dvx-ring dvx-ring--chrome dvx-hero__ring-bl" data-dvx-parallax="0.3" data-dvx-parallax-max="40" />
+        <span className="dvx-ring dvx-ring--chrome dvx-hero__ring-br" data-dvx-parallax="0.24" data-dvx-parallax-max="44" />
       </div>
 
       <div className="dvx-wrap dvx-hero__inner">
@@ -53,7 +53,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="dvx-hero__stage">
+        <div className="dvx-hero__stage" data-dvx-tilt="9">
           <img
             className="dvx-hero__art"
             src="/home/hero-cube.webp"
@@ -62,6 +62,8 @@ export default function Hero() {
             alt="A transparent glass cube holding a black D emblem, wrapped in a lime orbital ring with floating glass panels and green spheres"
             fetchPriority="high"
             decoding="async"
+            data-dvx-parallax="0.16"
+            data-dvx-parallax-max="22"
           />
 
           <div className="dvx-callout dvx-callout--left" aria-hidden="true">
