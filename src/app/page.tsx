@@ -33,6 +33,14 @@ const products = [
   { name: 'ZEMS', category: '05 / ENTERPRISE', description: 'Connected enterprise management', icon: <Layers3 />, visual: 'zems', href: '/contact?product=ZEMS' },
 ];
 
+function ProductArtwork({ type }: { type: string }) {
+  if (type === 'driver') return <svg viewBox="0 0 260 120" role="img" aria-label="Z Driver mobility vehicle illustration"><defs><linearGradient id="carPaint" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#59665a"/><stop offset=".55" stopColor="#202923"/><stop offset="1" stopColor="#899187"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stopColor="#dce5dc"/><stop offset="1" stopColor="#77877e"/></linearGradient></defs><ellipse cx="132" cy="101" rx="102" ry="9" fill="#6d775f" opacity=".18"/><path d="M33 77 49 57q9-11 29-13l45-21q16-8 34 2l34 24q18 3 29 18l9 10-8 13H35z" fill="url(#carPaint)" stroke="#283329" strokeWidth="2"/><path d="m83 45 42-17q14-6 27 1l29 21H72z" fill="url(#glass)" stroke="#59675d" strokeWidth="2"/><path d="m128 30-4 21m30-20 24 19" stroke="#8e9a8d" strokeWidth="2"/><path d="M39 76h183" stroke="#c8f169" strokeWidth="2" opacity=".8"/><circle cx="72" cy="87" r="17" fill="#20251f"/><circle cx="72" cy="87" r="8" fill="#aeb7a9"/><circle cx="190" cy="87" r="17" fill="#20251f"/><circle cx="190" cy="87" r="8" fill="#aeb7a9"/><path d="m218 66 9 4-3 7h-12" fill="#d8e5bc"/></svg>;
+  if (type === 'academy') return <svg viewBox="0 0 260 120" role="img" aria-label="Z Academy graduation cap illustration"><path d="m36 45 92-31 96 31-96 32z" fill="#242a23" stroke="#68735d" strokeWidth="2"/><path d="m74 58 54 19 55-19v26q-53 31-109 0z" fill="#4b5748"/><path d="m223 45v38" stroke="#a4bf5a" strokeWidth="3"/><circle cx="223" cy="86" r="5" fill="#c8f169"/><path d="M92 83v13q36 24 74 0V83" fill="none" stroke="#c6d0bb" strokeWidth="3"/><path d="M117 44h26" stroke="#dce4d6" strokeWidth="2" opacity=".8"/></svg>;
+  if (type === 'estate') return <svg viewBox="0 0 260 120" role="img" aria-label="Z Estate modern property illustration"><path d="m35 58 90-48 103 48v52H35z" fill="#d8ded1" stroke="#596453" strokeWidth="2"/><path d="m35 58 90-48 103 48" fill="none" stroke="#303a30" strokeWidth="5"/><path d="M53 58h151v52H53z" fill="#aeb9a8"/><path d="M68 72h32v38H68zm48-1h34v39h-34zm52 0h25v39h-25z" fill="#53685f"/><path d="M70 77h28m-28 8h28m-28 8h28m24-21h30m-30 8h30m-30 8h30" stroke="#cbd9c8" strokeWidth="2"/><path d="m35 110 90-14 103 14" fill="none" stroke="#455044" strokeWidth="2"/><path d="M19 111h222" stroke="#87947e" strokeWidth="3"/></svg>;
+  if (type === 'zpos') return <svg viewBox="0 0 260 120" role="img" aria-label="ZPOS point of sale terminal illustration"><path d="m67 27 96-15q10-2 13 8l14 66q2 10-8 13l-96 14q-10 2-13-8L59 39q-2-10 8-12z" fill="#27302a" stroke="#7c8877" strokeWidth="3"/><path d="m79 35 78-12 10 48-78 12z" fill="#aab9aa"/><path d="m88 41 61-9 6 33-61 9z" fill="#24332c"/><path d="m95 48 45-7m-43 15 26-4" stroke="#c8f169" strokeWidth="3" strokeLinecap="round"/><path d="m180 92 30 16 18-9-29-18" fill="#a7b29e" stroke="#39443a" strokeWidth="2"/><circle cx="106" cy="88" r="4" fill="#c8f169"/></svg>;
+  return <svg viewBox="0 0 260 120" role="img" aria-label="ZEMS enterprise management dashboard illustration"><rect x="28" y="12" width="204" height="96" rx="8" fill="#252c25" stroke="#74816b" strokeWidth="3"/><rect x="38" y="23" width="184" height="74" rx="3" fill="#111811"/><rect x="48" y="32" width="48" height="55" rx="3" fill="#303b30"/><rect x="105" y="32" width="48" height="24" rx="3" fill="#394b35"/><rect x="162" y="32" width="49" height="24" rx="3" fill="#3a4936"/><rect x="105" y="63" width="106" height="24" rx="3" fill="#263329"/><path d="M55 74V61h6v13zm10 0V51h6v23zm10 0V43h6v31zm10 0V55h6v19z" fill="#c8f169"/><path d="M113 49h31m-31 7h20m37-7h31m-31 7h22m-92 24h85" stroke="#c8f169" strokeWidth="2" opacity=".8"/></svg>;
+}
+
 export default function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [services, setServices] = useState<Service[]>([]);
@@ -101,7 +109,7 @@ export default function Home() {
             <div className="dv-product-grid">
               {products.map((product, index) => <motion.div key={product.name} {...reveal} transition={{ duration: .65, delay: index * .07 }}>
                 <Link href={product.href} className={`dv-product-card dv-product-card--visual dv-product-card--${product.visual}`}>
-                  <div className="dv-product-art" aria-hidden="true"><div className="dv-product-art__halo" /><div className="dv-product-art__object">{product.icon}</div><div className="dv-product-art__orbit" /></div>
+                  <div className="dv-product-art" aria-hidden="true"><div className="dv-product-art__halo" /><div className="dv-product-art__object"><ProductArtwork type={product.visual} /></div><div className="dv-product-art__orbit" /></div>
                   <span className="dv-product-card__number">{product.category}</span><strong>{product.name}</strong><span>{product.description}</span><b aria-hidden="true"><ArrowUpRight size={15} /></b>
                 </Link>
               </motion.div>)}
@@ -121,7 +129,7 @@ export default function Home() {
             <div className="dv-group__architecture" aria-label="Abstract architectural representation of Z Group">
               <div className="dv-group-building"><span>Z</span><i /><i /><i /><i /><i /><i /></div>
             </div>
-            <div className="dv-group__facts"><p>Devverse is a technology and product engineering company within Z Group.</p><div><strong>07</strong><span>Companies</span></div><div><strong>100+</strong><span>Professionals</span></div><div><strong>Global</strong><span>Vision</span></div></div>
+            <div className="dv-group__facts"><p>Devverse is a technology and product engineering company within Z Group.</p><div><strong>07</strong><span>Companies</span></div><div><strong>05</strong><span>Digital products</span></div><div><strong>Global</strong><span>Vision</span></div></div>
           </div>
         </section>
 
